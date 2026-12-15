@@ -450,7 +450,7 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
     </div>
     <aside class="review" id="reviewNote">
       <b>검토 요청</b>
-      <p>각 장 아래 <span class="pill">이 부분, 이렇게 바꾸면 좋겠어요</span> 칸에 한 줄로 남겨 주세요. 로그인은 필요 없고, 이름은 비워 두면 익명으로 표시됩니다. 남긴 의견은 몇 분 안에 그 장 아래에 함께 보입니다. 모인 의견은 장별로 정리해 다음 협의에 반영하겠습니다.</p>
+      <p>각 장 아래 <span class="pill">이 부분, 이렇게 바꾸면 좋겠어요</span> 칸에 한 줄로 남겨 주세요. 로그인은 필요 없고, 이름은 꼭 적어 주세요. 남긴 의견은 몇 분 안에 그 장 아래에 함께 보입니다. 모인 의견은 장별로 정리해 다음 협의에 반영하겠습니다.</p>
     </aside>
   </div>
 </header>
@@ -912,8 +912,8 @@ function buildStair(svg){
     var num=head.querySelector('.num').textContent.trim(), label=num+'. '+h.textContent.trim();
     var box=document.createElement('div'); box.className='talk'; box.id='talk-'+num;
     box.innerHTML='<h4>'+ICON+'이 부분, 이렇게 바꾸면 좋겠어요 <small></small></h4>'+
-      '<form novalidate><textarea maxlength="1000" placeholder="예) 이 표에 ○○ 기준이 있으면 이해가 쉬울 것 같습니다" aria-label="의견"></textarea>'+
-      '<input type="text" maxlength="30" placeholder="이름 (선택)" aria-label="이름 (선택)" autocomplete="name">'+
+      '<form novalidate><textarea maxlength="1000" placeholder="예) 이 표에 ○○ 기준을 추가했으면 좋겠습니다" aria-label="의견"></textarea>'+
+      '<input type="text" maxlength="30" placeholder="이름 (필수)" aria-label="이름 (필수)" required autocomplete="name">'+
       '<button type="submit">남기기</button></form><p class="tmsg" role="status"></p><ul></ul><button type="button" class="more" hidden></button>';
     box.querySelector('h4 small').textContent=label;
     sec.querySelector('.wrap').appendChild(box);
@@ -927,6 +927,7 @@ function buildStair(svg){
       var text=norm(ta.value)?ta.value.trim():'', name=nm.value.trim();
       msg.className='tmsg';
       if(!text){msg.textContent='의견을 한 줄 이상 적어 주세요.';msg.className='tmsg err';ta.focus();return;}
+      if(!name){msg.textContent='이름을 적어 주세요.';msg.className='tmsg err';nm.focus();return;}
       sb.disabled=true; msg.textContent='보내는 중…';
       var body=new URLSearchParams(); body.append(E_CH,label); body.append(E_TX,text); if(name) body.append(E_NM,name);
       fetch(FORM_POST,{method:'POST',mode:'no-cors',body:body}).then(function(){
