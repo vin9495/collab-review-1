@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로젝트 협업 체계 개선 · 진행 현황</title>
+<meta name="claude:search" content="사내 프로젝트 협업 체계 개선안의 진행 현황을 설명하는 한 페이지짜리 보고서입니다. 문제 진단, 등각 입체 도식으로 본 지금 구조와 바꿀 구조, 역할 정리, 요청 양식, 추진 경과, 시범 운영 계획, 직원별 포지션을 위에서 아래로 읽습니다. 크림색 바탕에 남색과 코랄 포인트를 쓴 보고서형 설명 페이지입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;
+  --navy:#1F2A44; --steel:#4A7BA7; --coral:#E8735A; --gold:#D9B65C;
+  --bg:#FBF3DF; --bg2:#F3F7FB; --card:#FFFFFF;
+  --ink:#1F2A44; --sub:#5A647C; --mute:#8A93A6; --line:#DCE3EC;
+  --coral-soft:#FBE3DC; --gold-soft:#F6ECCD; --steel-soft:#E3ECF5;
+  --radius:12px; --shadow:0 1px 2px rgba(31,42,68,.04),0 6px 20px rgba(31,42,68,.05);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum"}
+h1,h2,h3,h4,p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+
+/* 상단 메뉴 */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,243,223,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(31,42,68,.08)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.nav .brand{font-weight:700;font-size:14.5px;white-space:nowrap;color:var(--navy);text-decoration:none;letter-spacing:-.01em}
+.nav .brand i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--coral);margin-right:8px;vertical-align:1px;transform:rotate(45deg)}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.lk{display:block;padding:6px 12px;border-radius:999px;color:var(--sub);text-decoration:none;font-size:14px;white-space:nowrap;transition:background .2s,color .2s}
+.nav a.lk:hover{background:rgba(74,123,167,.12);color:var(--navy)}
+.nav a.lk.on{background:var(--navy);color:#fff}
+
+/* 첫 화면 */
+.hero{padding:72px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--steel);padding:4px 12px;border:1px solid rgba(74,123,167,.35);border-radius:999px;background:rgba(255,255,255,.55)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.hero h1{font-size:50px;line-height:1.18;font-weight:800;margin-top:22px;letter-spacing:-.03em}
+.hero .subtitle{font-size:20px;color:var(--steel);font-weight:600;margin-top:10px}
+.hero .lead{font-size:18.5px;margin-top:28px;padding-left:18px;border-left:3px solid var(--coral);color:var(--navy);line-height:1.75}
+.cover svg{width:100%;height:auto;display:block}
+.cover figcaption{font-size:12.5px;color:var(--mute);text-align:right;margin-top:-6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid rgba(31,42,68,.18);border-bottom:1px solid rgba(31,42,68,.18)}
+.stat{padding:22px 26px 20px;position:relative}
+.stat+.stat{border-left:1px solid rgba(31,42,68,.12)}
+.stat .k{font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.stat b{display:block;font-size:44px;font-weight:800;line-height:1.1;color:var(--navy);letter-spacing:-.03em;margin-top:6px}
+.stat:first-child b{color:var(--coral)}
+.stat span{display:block;margin-top:8px;color:var(--sub);font-size:14.5px}
+
+/* 구역 공통 */
+section.sec{padding:84px 0}
+section.alt{background:var(--bg2)}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.sec-head h2{font-size:29px;font-weight:800;letter-spacing:-.02em}
+.sec-lead{color:var(--sub);margin:0 0 34px 50px;font-size:16.5px;max-width:760px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;vertical-align:middle;letter-spacing:0}
+.tag.review{background:var(--steel-soft);color:var(--steel);border:1px dashed var(--steel)}
+.tag.now{background:var(--coral);color:#fff}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.figcap{font-size:13px;color:var(--mute);margin-top:10px}
+.figcap b{color:var(--navy);font-weight:700;margin-right:6px}
+
+/* 의견(댓글) */
+.cmt-btn{margin-left:auto;text-decoration:none;display:inline-flex;align-items:center;gap:6px;flex:none;font:600 13.5px/1 inherit;color:var(--steel);background:#fff;border:1px solid rgba(74,123,167,.35);border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cmt-btn svg{width:15px;height:15px}
+.cmt-btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.cmt-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.cmt-btn[hidden],.review[hidden]{display:none}
+.review{margin-top:28px;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px dashed var(--steel);border-radius:var(--radius);padding:16px 20px}
+.review b{flex:none;background:var(--steel);color:#fff;font-size:13px;padding:3px 10px;border-radius:6px;margin-top:2px}
+.review p{color:var(--navy);font-size:15px}
+.review .pill{display:inline-block;font-size:13px;font-weight:600;color:var(--steel);border:1px solid rgba(74,123,167,.35);border-radius:999px;padding:0 9px;background:#fff}
+
+/* 장별 댓글 */
+.cmt-btn .cnt{background:var(--coral);color:#fff;border-radius:999px;font-size:12px;padding:2px 7px;margin-left:2px}
+.cmt-btn:hover .cnt{background:#fff;color:var(--navy)}
+.talk{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;scroll-margin-top:80px}
+section.alt .talk{background:#fff}
+.talk h4{margin:0 0 12px;font-size:16px;display:flex;align-items:center;gap:8px;color:var(--navy)}
+.talk h4 svg{width:18px;height:18px;color:var(--steel)}
+.talk h4 small{font-weight:500;color:var(--mute);font-size:13px}
+.talk form{display:grid;grid-template-columns:1fr 150px auto;gap:8px;align-items:start}
+.talk textarea,.talk input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.talk textarea{resize:vertical;min-height:46px;height:46px;line-height:1.5}
+.talk textarea:focus,.talk input:focus{outline:2px solid var(--steel);outline-offset:0;background:#fff}
+.talk button{font:700 15px/1 inherit;height:46px;padding:0 20px;border:0;border-radius:10px;background:var(--navy);color:#fff;cursor:pointer;white-space:nowrap}
+.talk button:disabled{opacity:.5;cursor:default}
+.talk button:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.talk .tmsg{margin:8px 0 0;font-size:13.5px;color:var(--sub);min-height:0}
+.talk .tmsg.err{color:#B3412A}
+.talk .tmsg a{color:var(--steel)}
+.talk ul{list-style:none;margin:14px 0 0;padding:0}
+.talk li{padding:11px 0;border-top:1px dashed var(--line);font-size:15px;color:var(--navy);white-space:pre-wrap;overflow-wrap:anywhere}
+.talk li .meta{display:block;margin-top:3px;font-size:12.5px;color:var(--mute);white-space:normal}
+.talk li.pending .meta{color:var(--steel)}
+.talk .more{margin-top:6px;background:none;border:0;padding:6px 0;height:auto;color:var(--steel);font-weight:600;font-size:14px}
+.talk .empty{margin-top:12px;font-size:14px;color:var(--mute)}
+
+/* 문제 카드 */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prob .pn{font-size:12.5px;font-weight:700;color:var(--steel);letter-spacing:.02em}
+.prob h3{font-size:19px;margin:6px 0 10px;letter-spacing:-.01em}
+.prob p{color:var(--sub);font-size:15px}
+.band{margin-top:26px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 26px;font-size:17.5px;display:flex;gap:16px;align-items:flex-start}
+.band .k{flex:none;background:var(--coral);color:#fff;font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:6px;margin-top:2px}
+.band strong{color:#FFD8CC}
+
+/* 구조: 스크롤 도식 */
+.scrolly{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:start}
+.stage{position:sticky;top:76px;height:calc(100vh - 100px);max-height:720px;display:flex;flex-direction:column;justify-content:center}
+.stage .frame{background:linear-gradient(180deg,#FFFFFF 0%,#F7F9FC 100%);border-radius:16px;box-shadow:var(--shadow);padding:14px 14px 12px;position:relative}
+.stage .frame svg{width:100%;height:auto;display:block}
+.stage .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--mute);padding:2px 6px 0}
+.dots{display:flex;align-items:center;gap:4px}
+.dots button{position:relative;width:24px;height:24px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--mute);font:700 11.5px/1 inherit;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+.dots button+button{margin-left:10px}
+.dots button+button::before{content:"";position:absolute;right:100%;top:50%;width:11px;height:1.5px;margin-right:0;background:var(--line);transition:background .35s var(--ease)}
+.dots button.past{border-color:var(--steel);color:var(--steel)}
+.dots button.past::before,.dots button.on::before{background:var(--steel)}
+.dots button.on{background:var(--navy);border-color:var(--navy);color:#fff;transform:scale(1.08)}
+.dots button:hover{border-color:var(--navy);color:var(--navy)}
+.dots button.on:hover{color:#fff}
+.dots button:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.tower-note{font-size:13.5px;color:var(--sub);min-height:22px;padding:0 6px;margin-top:4px}
+.tower-note b{color:var(--coral)}
+.steps-text{padding:12vh 0 26vh}
+.st{min-height:64vh;display:flex;align-items:center}
+.st .card{width:100%;border-left:3px solid transparent;transition:border-color .45s var(--ease),box-shadow .45s var(--ease);will-change:opacity,transform}
+.st.on .card{border-left-color:var(--coral);box-shadow:0 1px 2px rgba(31,42,68,.05),0 10px 28px rgba(31,42,68,.09)}
+.st .stn{font-size:12.5px;font-weight:700;color:var(--steel);letter-spacing:.02em}
+.st h3{font-size:21px;margin:6px 0 10px;letter-spacing:-.01em}
+.st p{color:var(--sub);font-size:15.5px}
+.st p+p{margin-top:8px}
+.st .key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.bubble{position:relative;display:inline-block;margin-top:14px;background:var(--bg);border:1px solid #EAD9AE;border-radius:14px;padding:9px 15px;font-size:15px;color:var(--navy)}
+.bubble::before{content:"";position:absolute;top:-7px;left:26px;width:12px;height:12px;background:var(--bg);border-left:1px solid #EAD9AE;border-top:1px solid #EAD9AE;transform:rotate(45deg)}
+.print-figs{display:none}
+
+/* 등각 도식 공통 */
+.iso text{font-family:inherit}
+.iso .halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.iso .lyr{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+/* 나타날 때만 차례로(왼쪽 기둥부터), 사라질 때는 함께 빠르게 */
+.iso.g1 .s-plat,.iso.g1 .s-pm,.iso.g1 .cl-pm,.iso.g2 .s-jb,.iso.g2 .cl-jb,.iso.g3 .s-gold,.iso.g3 .cl-gold,.iso.g4 .s-cn,.iso.g4 .cl-cn{transition-duration:.8s;transition-delay:calc(var(--d,0) * 90ms)}
+.iso .s-plat,.iso .s-gold,.iso .s-pm,.iso .s-jb,.iso .s-cn,.iso .cl{opacity:0}
+.iso .s-pm{transform:translateY(-22px)}
+.iso .s-jb{transform:translateY(-30px)}
+.iso .s-gold{transform:translateY(6px)}
+.iso .s-cn{transform:translateY(10px)}
+.iso .cl{transform:translateX(-8px)}
+.iso .s-now{transition-duration:.7s;transition-delay:.2s}
+.iso.g1 .s-now{opacity:0;transform:translateY(8px);transition-duration:.45s;transition-delay:0s}
+.iso.g1 .s-plat,.iso.g1 .s-pm,.iso.g1 .cl-pm{opacity:1;transform:none}
+.iso.g2 .s-jb,.iso.g2 .cl-jb{opacity:1;transform:none}
+.iso.g3 .s-gold,.iso.g3 .cl-gold{opacity:1;transform:none}
+.iso.g4 .s-cn,.iso.g4 .cl-cn{opacity:1;transform:none}
+.iso.g1 .s-now{pointer-events:none}
+.iso .tw{cursor:default}
+.iso .tw.hl polygon{stroke:#E8735A;stroke-width:1.6}
+.iso .tw.hl .tname{fill:#E8735A}
+
+/* 표 */
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;font-size:15.5px}
+table.t th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:13px 18px;font-size:14px;letter-spacing:.01em}
+table.t td{padding:15px 18px;border-top:1px solid var(--line);vertical-align:top}
+table.t tr:first-child td{border-top:0}
+table.t td:first-child{font-weight:700;white-space:nowrap}
+table.t tr.gold td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+table.t tr.me td:first-child{box-shadow:inset 4px 0 0 var(--steel)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+
+/* 요청 브리프 */
+.brief{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:start}
+.chat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.chat .who{font-size:13px;color:var(--sub);font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between}
+.chat .who .ex{color:var(--steel)}
+.msg{background:var(--bg2);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:6px 18px}
+.line{display:grid;grid-template-columns:30px 112px 1fr;gap:6px;padding:11px 0;border-top:1px dashed var(--line);align-items:baseline}
+.line:first-child{border-top:0}
+.line .n{width:24px;height:24px;border-radius:50%;background:var(--steel);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.line .l{font-weight:700;font-size:14.5px}
+.line .v{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:1px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub);background:#fff}
+.chip.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.reply{margin:14px 0 0 auto;max-width:80%;background:var(--steel-soft);border-radius:16px 4px 16px 16px;padding:10px 16px;font-size:15px}
+.reply-who{text-align:right;font-size:13px;color:var(--sub);font-weight:600;margin-top:14px}
+.goal{display:flex;flex-direction:column;gap:14px}
+.goal .card h3{font-size:17px;margin-bottom:6px}
+.goal .card p{color:var(--sub);font-size:15px}
+.goal .card.key{border-left:4px solid var(--coral)}
+.goal .card.key p{color:var(--navy);font-size:16.5px;font-weight:600}
+.goal .fig{padding:16px 16px 14px}
+.goal .fig svg{width:100%;height:auto;display:block}
+
+/* 타임라인 */
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative}
+.tl::before{content:"";position:absolute;left:4%;right:4%;top:15px;height:2px;background:var(--steel);opacity:.4}
+.tl li{position:relative;padding-top:42px}
+.tl .pt{position:absolute;top:6px;left:14px;width:20px;height:20px;border-radius:50%;background:var(--bg2);border:3px solid var(--steel)}
+.tl li.done .pt{background:var(--steel)}
+.tl li.cur .pt{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 6px rgba(232,115,90,.2)}
+.tl .box{background:var(--card);border-radius:10px;box-shadow:var(--shadow);padding:16px 15px;height:100%}
+.tl li.cur .box{outline:2px solid var(--coral)}
+.tl .d{font-weight:800;font-size:16px;color:var(--steel)}
+.tl li.cur .d{color:var(--coral)}
+.tl h3{font-size:16px;margin:2px 0 8px;line-height:1.4}
+.tl p{font-size:14px;color:var(--sub);line-height:1.6}
+.tl .by{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--navy);background:var(--bg);border-radius:6px;padding:2px 8px}
+.tl li.cur .by{background:var(--coral-soft)}
+
+/* 우려 표 */
+table.t.qa td:first-child{white-space:normal;width:44%}
+table.t.qa td:first-child::before{content:"우려";display:inline-block;font-size:12px;font-weight:700;color:var(--coral);background:var(--coral-soft);border-radius:4px;padding:0 6px;margin-right:8px;vertical-align:1px}
+table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size:12px;font-weight:700;color:var(--steel);background:var(--steel-soft);border-radius:4px;padding:0 6px;margin-right:8px;vertical-align:1px}
+
+/* 허브 */
+.hub-intro{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:18px}
+.hub-intro .feat{display:flex;flex-wrap:wrap;gap:8px}
+.hub-intro .feat span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:14px;font-weight:600}
+.arrow{color:var(--steel);font-weight:700;margin:0 4px}
+
+/* 시범 단계 */
+.stair{margin:0 auto 28px;max-width:600px}
+.stair svg{width:100%;height:auto;display:block}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.steps li{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;position:relative;border-top:4px solid var(--line)}
+.steps li.first{border-top-color:var(--coral)}
+.steps .sn{font-size:13px;font-weight:700;color:var(--steel)}
+.steps li.first .sn{color:var(--coral)}
+.steps h3{font-size:17px;margin:4px 0 8px}
+.steps p{font-size:14.5px;color:var(--sub)}
+.steps .tag.now{position:absolute;top:16px;right:14px}
+/* 시범: 계단 ↔ 카드 연동 */
+.steps li{cursor:default;transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .35s var(--ease),border-color .35s var(--ease)}
+.steps li:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.steps li.hl{transform:translateY(-6px);border-top-color:var(--navy);box-shadow:0 1px 2px rgba(31,42,68,.05),0 12px 28px rgba(31,42,68,.12)}
+.steps li.first.hl{border-top-color:var(--coral)}
+.steps.focus li:not(.hl){opacity:.5}
+.stair .stp{transition:transform .35s var(--ease),opacity .35s var(--ease);cursor:default}
+.stair .stp.hl{transform:translateY(-8px)}
+.stair .stp.hl polygon{stroke:#E8735A;stroke-width:1.6}
+.stair.focus .stp:not(.hl){opacity:.6}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes riseCard{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.stair.anim:not(.built) .stp-in,.steps.anim:not(.built) li{opacity:0}
+.stair.built .stp-in{animation:rise .75s var(--ease) backwards;animation-delay:calc(var(--d,0) * 160ms)}
+.steps.built li{animation:riseCard .6s var(--ease) backwards;animation-delay:calc(var(--d,0) * 160ms + 120ms)}
+.loop{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 22px}
+.loop .k{font-weight:700;margin-right:6px}
+.loop .s{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:15px}
+.loop .note{flex-basis:100%;color:var(--sub);font-size:15px;margin-top:4px}
+
+/* 남은 일 */
+.todo{list-style:none;margin:0;padding:0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+.todo li{display:grid;grid-template-columns:28px 1fr 220px;gap:14px;align-items:center;padding:18px 22px;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.box-ck{width:20px;height:20px;border:2px solid var(--steel);border-radius:4px;background:#fff}
+.todo .what{font-size:16.5px;font-weight:600}
+.todo .what small{display:block;font-weight:400;color:var(--sub);font-size:14px}
+.todo .owner{display:flex;align-items:flex-end;gap:8px;font-size:14px;color:var(--sub)}
+.todo .owner i{flex:1;border-bottom:1.5px solid var(--navy);height:20px}
+
+/* 맺음말 */
+.closing{background:var(--navy);color:#fff;padding:64px 0 52px}
+.closing p.main{font-size:21px;line-height:1.65;max-width:820px;font-weight:600}
+.closing p.main em{font-style:normal;color:#FFD8CC}
+.closing .credit{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:13.5px;color:rgba(255,255,255,.72)}
+
+/* 떠오르는 효과 */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.iso .lyr,.st .card,.dots button,.steps li,.stair .stp{transition:none}.stair.built .stp-in,.steps.built li{animation:none}}
+
+/* 태블릿 */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .cover{max-width:560px;margin:8px auto 0}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .brief{grid-template-columns:1fr}
+  .tl{grid-template-columns:repeat(3,1fr);row-gap:18px}
+  .tl::before{display:none}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .scrolly{grid-template-columns:1fr;gap:0}
+  .stage{top:56px;height:auto;max-height:none;z-index:5;background:var(--bg);padding:10px 0 8px;margin:0 -32px;padding-left:32px;padding-right:32px}
+  .stage .frame{padding:8px}
+  .steps-text{padding:4vh 0 18vh}
+  .st{min-height:52vh}
+}
+/* 휴대폰 */
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .nav .brand{display:none}
+  .nav ul{margin:0;padding:0 2px}
+  .nav a.lk{padding:6px 11px;font-size:14px}
+  .hero{padding:44px 0 40px}
+  .hero h1{font-size:33px}
+  .hero .subtitle{font-size:17.5px}
+  .hero .lead{font-size:16.5px}
+  .stats{grid-template-columns:1fr;margin-top:28px}
+  .stat{display:flex;align-items:baseline;gap:14px;padding:14px 4px}
+  .stat+.stat{border-left:0;border-top:1px solid rgba(31,42,68,.12)}
+  .stat .k{display:none}
+  .stat b{font-size:30px;min-width:64px;margin:0}
+  .stat span{margin-top:0}
+  section.sec{padding:56px 0}
+  .sec-head h2{font-size:23px}
+  .sec-lead{margin-left:0}
+  .sec-head{flex-wrap:wrap}
+  .cmt-btn{padding:7px 12px;font-size:13px}
+  .review{flex-direction:column;gap:8px;padding:14px 16px}
+  .talk{padding:16px}
+  .talk form{grid-template-columns:1fr auto}
+  .talk textarea{grid-column:1/-1;min-height:72px;height:72px}
+  .talk h4 small{display:none}
+  .grid4{grid-template-columns:1fr}
+  .band{flex-direction:column;gap:8px;font-size:16px;padding:18px 20px}
+  .stage{margin:0 -18px;padding-left:12px;padding-right:12px}
+  .stage .meta>span:first-child{display:none}
+  .stage .meta{justify-content:center}
+  .tower-note{display:none}
+  .st h3{font-size:18.5px}
+  table.t,table.t tbody,table.t tr,table.t td{display:block;width:100%}
+  table.t thead{display:none}
+  table.t tr{border-top:1px solid var(--line);padding:6px 0}
+  table.t tr:first-child{border-top:0}
+  table.t td{border-top:0;padding:6px 18px}
+  table.t td:first-child{white-space:normal;padding-top:12px}
+  table.t td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--steel)}
+  table.t.qa td:first-child{width:100%}
+  table.t.qa td:last-child{padding-bottom:12px}
+  .line{grid-template-columns:28px 1fr}
+  .line .v{grid-column:2}
+  .reply{max-width:92%}
+  .tl{grid-template-columns:1fr;gap:14px;padding-left:4px}
+  .tl::before{display:block;left:15px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
+  .tl li{padding:0 0 0 42px}
+  .tl .pt{top:16px;left:6px}
+  .steps{grid-template-columns:1fr}
+  .todo li{grid-template-columns:24px 1fr;padding:16px 18px}
+  .todo .owner{grid-column:2}
+  .closing{padding:48px 0 40px}
+  .closing p.main{font-size:18px}
+}
+
+/* 인쇄 (A4 세로) */
+@page{size:A4 portrait;margin:14mm 13mm}
+@media print{
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:10.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nav,.hint,.stage,.tower-note,.cmt-btn,.review,.talk{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .js .rv{opacity:1!important;transform:none!important;transition:none!important}
+  .hero{padding:0 0 14pt}
+  .hero-grid{grid-template-columns:1.1fr .9fr;gap:10pt}
+  .hero h1{font-size:25pt;margin-top:10pt}
+  .hero .subtitle{font-size:13pt}
+  .hero .lead{font-size:11.5pt;margin-top:12pt}
+  .stats{margin-top:14pt}
+  .stat{padding:10pt 12pt}
+  .stat b{font-size:22pt}
+  .stat span{font-size:9.5pt}
+  section.sec{padding:16pt 0}
+  section.alt{background:#fff}
+  .sec-head h2{font-size:16pt}
+  .num{width:24pt;height:24pt;font-size:11pt}
+  .sec-lead{margin-left:38pt;margin-bottom:12pt;font-size:10.5pt}
+  .card,.stat,table.t,.chat,.steps li,.todo,.loop,.tl .box{box-shadow:none;border:1px solid #D7DFEA}
+  .grid4{grid-template-columns:repeat(2,1fr);gap:8pt}
+  .scrolly{display:block}
+  .print-figs{display:grid;grid-template-columns:1fr 1fr;gap:10pt;margin-bottom:10pt}
+  .print-figs figure{margin:0;border:1px solid #D7DFEA;border-radius:10px;padding:6pt}
+  .print-figs svg{width:100%;height:auto;display:block}
+  .print-figs figcaption{font-size:9pt;color:var(--sub);text-align:center}
+  .iso .lyr{transition:none!important}
+  .steps-text{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8pt}
+  .st{min-height:0}
+  .st .card,.st.on .card{opacity:1!important;transform:none!important;padding:10pt 12pt;border-left:3px solid var(--line);box-shadow:none}
+  .st h3{font-size:11.5pt;margin:2pt 0 4pt}.st p{font-size:9.5pt}
+  .brief{grid-template-columns:1.3fr 1fr;gap:12pt}
+  .tl{grid-template-columns:repeat(3,1fr);gap:8pt}
+  .tl::before{display:none}
+  .stair{max-width:420pt;margin-bottom:10pt}
+  .steps{grid-template-columns:repeat(5,1fr);gap:6pt}
+  .steps li{padding:10pt 8pt}
+  .steps .tag.now{position:static;margin-bottom:4pt}
+  .stair .stp-in,.steps li{opacity:1!important;animation:none!important}
+  .stair .stp,.steps li{transform:none!important;opacity:1!important}
+  .steps h3{font-size:11pt}.steps p{font-size:9pt}
+  .prob h3{font-size:12pt}.prob p{font-size:9.5pt}
+  .tl h3{font-size:10.5pt}.tl p{font-size:9pt}
+  table.t{font-size:10pt}
+  table.t th,table.t td{padding:7pt 10pt}
+  .band{font-size:11pt;padding:10pt 14pt}
+  .card,.prob,.tl li,.steps li,.todo li,table.t tr,.band,.chat,.loop,.stat,.st,figure{break-inside:avoid}
+  .sec-head{break-after:avoid}
+  #structure,#request,#hub,#positions{break-before:page}
+  .closing{background:#fff;color:var(--navy);padding:18pt 0 0;border-top:3px solid var(--navy)}
+  .closing p.main{font-size:13pt}
+  .closing p.main em{color:var(--coral)}
+  .closing .credit{color:var(--sub);border-top-color:#D7DFEA}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="목차">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>프로젝트 협업 체계 개선</a>
+    <ul>
+      <li><a class="lk" href="#why">왜</a></li>
+      <li><a class="lk" href="#structure">구조</a></li>
+      <li><a class="lk" href="#roles">역할</a></li>
+      <li><a class="lk" href="#request">요청</a></li>
+      <li><a class="lk" href="#progress">경과</a></li>
+      <li><a class="lk" href="#hub">허브</a></li>
+      <li><a class="lk" href="#pilot">시범</a></li>
+      <li><a class="lk" href="#todo">남은 일</a></li>
+      <li><a class="lk" href="#positions">포지션</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ① 첫 화면 -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">진행 현황 · 2026.12</span>
+        <h1>프로젝트 협업<br>체계 개선</h1>
+        <p class="subtitle">제안에서 시범 운영까지</p>
+        <p class="lead">개인의 기억과 노력으로 메우던 공백을,<br>누구나 볼 수 있는 기준과 도구로 옮깁니다.</p>
+      </div>
+      <figure class="cover" style="margin:0">
+        <svg class="iso" id="isoCover" viewBox="40 40 700 480" role="img" aria-label="바꿀 구조를 등각 입체로 그린 그림: 품목 전담자 층 위에 프로젝트별로 PM, 정, 부가 쌓이고 앞쪽에 2+2 협의체가 있음"></svg>
+        <figcaption>바꿀 구조 한눈에 보기 — 자세한 설명은 2장</figcaption>
+      </figure>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><span class="k">기간</span><b>1주</b><span>의견 수렴(12/8)부터 업무 허브 시범 착수(12/15)까지</span></div>
+      <div class="stat rv"><span class="k">합의</span><b>2회</b><span>킥오프 미팅 · 전체회의에서 방향 동의</span></div>
+      <div class="stat rv"><span class="k">협의 구조</span><b>2+2</b><span>영업 2 · 설계파트 2 협의체</span></div>
+    </div>
+    <aside class="review" id="reviewNote">
+      <b>검토 요청</b>
+      <p>각 장 아래 <span class="pill">이 부분, 이렇게 바꾸면 좋겠어요</span> 칸에 한 줄로 남겨 주세요. 로그인은 필요 없고, 이름은 비워 두면 익명으로 표시됩니다. 남긴 의견은 몇 분 안에 그 장 아래에 함께 보입니다. 모인 의견은 장별로 정리해 다음 협의에 반영하겠습니다.</p>
+    </aside>
+  </div>
+</header>
+
+<!-- ② 왜 시작했나 -->
+<section class="sec alt" id="why">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num">1</span><h2>왜 시작했나</h2><a class="cmt-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
+    <p class="sec-lead rv">현장에서 반복되던 문제 네 가지입니다.</p>
+    <div class="grid4">
+      <article class="card prob rv"><span class="pn">문제 1</span><h3>인원 이탈</h3><p>사람이 바뀔 때마다 프로젝트 이력과 품목 경험이 함께 빠져나갑니다.</p></article>
+      <article class="card prob rv"><span class="pn">문제 2</span><h3>불분명한 업무 포지션</h3><p>누가 어느 건의 무엇을 맡는지 기준이 없어, 요청이 특정인에게 쏠립니다.</p></article>
+      <article class="card prob rv"><span class="pn">문제 3</span><h3>빠듯한 일정</h3><p>신규 돌발 건과 보류 건 재개가 겹치면, 우선순위 판단이 개인 몫이 됩니다.</p></article>
+      <article class="card prob rv"><span class="pn">문제 4</span><h3>흩어진 정보</h3><p>헌터(제조사) 문의 · 성적서 · 보류 당시 자료가 사람별 메일과 폴더에 나뉘어 있습니다.</p></article>
+    </div>
+    <div class="band rv"><span class="k">진단</span><p><strong>원인은 사람이 아니라 구조</strong> — 정보와 판단이 개인에게 묶여 있어, 한 사람이 비거나 바빠지면 전체가 멈춥니다.</p></div>
+  </div>
+</section>
+
+<!-- ③ 구조 -->
+<section class="sec" id="structure">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num">2</span><h2>지금 구조와 바꿀 구조</h2><a class="cmt-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
+    <p class="sec-lead rv">건마다 프로젝트 책임자(PM) 1명과 설계파트 정 · 부 2명을 두고, 품목 경험은 품목 전담자가 모읍니다.<span class="hint"> 스크롤하면 한 층씩 쌓이고, 다시 올리면 되돌아갑니다. 그림 위 숫자를 눌러 원하는 단계로 갈 수도 있습니다.</span></p>
+
+    <div class="print-figs">
+      <figure><svg class="iso" id="isoPrintNow" viewBox="0 0 780 520"></svg><figcaption>그림 1-가. 지금 — 요청이 사람에게 얽혀 있음</figcaption></figure>
+      <figure><svg class="iso g1 g2 g3 g4" id="isoPrintNext" viewBox="0 0 780 520"></svg><figcaption>그림 1-나. 바꿀 구조 — 건마다 정해진 담당</figcaption></figure>
+    </div>
+
+    <div class="scrolly">
+      <div class="stage">
+        <div class="frame">
+          <div class="meta"><span>그림 1 · 협업 구조 (예시 배치)</span>
+            <span class="dots" id="isoDots" role="group" aria-label="단계 이동">
+              <button type="button" data-go="0" title="지금" aria-label="지금 구조">0</button>
+              <button type="button" data-go="1" title="PM" aria-label="1단계 PM">1</button>
+              <button type="button" data-go="2" title="정 · 부" aria-label="2단계 정 · 부">2</button>
+              <button type="button" data-go="3" title="품목 전담자" aria-label="3단계 품목 전담자">3</button>
+              <button type="button" data-go="4" title="2+2 협의체" aria-label="4단계 2+2 협의체">4</button>
+            </span>
+          </div>
+          <svg class="iso" id="isoMain" viewBox="0 0 780 520" role="img" aria-label="협업 구조 등각 도식. 단계에 따라 지금 구조에서 바꿀 구조로 바뀜"></svg>
+          <p class="tower-note" id="towerNote"><span class="hint">프로젝트 기둥에 마우스를 올리면 담당 구성이 보입니다.</span></p>
+        </div>
+      </div>
+      <div class="steps-text">
+        <div class="st" data-step="0"><div class="card">
+          <span class="stn">지금</span>
+          <h3>요청이 사람에게 얽혀 있습니다</h3>
+          <p>정해진 창구 없이 아는 사람, 지난번 하던 사람에게 요청이 갑니다. 누가 무엇을 맡았는지는 각자의 기억에 남고, 요청은 한 사람에게 쌓입니다.</p>
+          <p class="bubble">“이 품목은 지난번 하던 분이 해 주세요”</p>
+        </div></div>
+        <div class="st" data-step="1"><div class="card">
+          <span class="stn">1층 · PM</span>
+          <h3><span class="key" style="background:var(--navy)"></span>건마다 PM 1명</h3>
+          <p>해당 건의 영업 담당자가 프로젝트 책임자(PM)가 됩니다. 고객 접점이자 의사결정 창구이며, 요청과 우선순위는 여기서 출발합니다.</p>
+        </div></div>
+        <div class="st" data-step="2"><div class="card">
+          <span class="stn">2 · 3층 · 정 · 부</span>
+          <h3><span class="key" style="background:var(--steel)"></span>설계파트 정 · 부 2명</h3>
+          <p>정이 주로 맡고, 부가 이력을 함께 압니다. 한 명이 비어도 그 건은 멈추지 않고 이어집니다.</p>
+        </div></div>
+        <div class="st" data-step="3"><div class="card">
+          <span class="stn">바닥 · 품목 전담자</span>
+          <h3><span class="key" style="background:var(--gold)"></span>품목 경험이 바닥을 받칩니다</h3>
+          <p>테라코타 · 메탈 등 품목별 전담자가 헌터 소통 창구를 맡고, 성적서와 경험을 품목 기준으로 쌓습니다. 모든 프로젝트가 같은 바닥 위에 섭니다.</p>
+        </div></div>
+        <div class="st" data-step="4"><div class="card">
+          <span class="stn">앞마당 · 협의체</span>
+          <h3><span class="key" style="background:#fff;border:2px solid var(--navy)"></span>2+2 협의체가 기준을 정합니다</h3>
+          <p>영업 2 · 설계파트 2가 세부 기준을 정하고 쏠림을 주간 점검합니다. 전원이 매번 모이지 않습니다.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 역할 -->
+<section class="sec alt" id="roles">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num">3</span><h2>역할 정리</h2><a class="cmt-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
+    <p class="sec-lead rv">누가 무엇을 맡는지 먼저 정해 두면, 요청이 한 사람에게 쏠리지 않습니다.</p>
+    <table class="t rv">
+      <thead><tr><th style="width:18%">역할</th><th style="width:24%">누가</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:var(--navy)"></span>프로젝트 PM</td><td data-l="누가">영업 담당자</td><td data-l="하는 일">고객 접점 · 의사결정 창구, 요청과 우선순위의 출발점</td></tr>
+        <tr><td><span class="dot" style="background:var(--steel)"></span>정 · 부 담당</td><td data-l="누가">설계파트, 건별 2명</td><td data-l="하는 일">정이 주로 맡고 부가 이력을 함께 압니다. 한 명이 비어도 이어집니다.</td></tr>
+        <tr class="gold"><td><span class="dot" style="background:var(--gold)"></span>품목 전담자</td><td data-l="누가">설계파트, 품목별 1명<br>(예: 테라코타, 메탈)</td><td data-l="하는 일">정 · 부와 별도. 품목별 헌터 소통 창구(신규 금형 · 형상 · 시스템 · 원가 확인 취합 · 전달), 성적서 등 품목 자료 유지관리, 전원에게 가이드 · 경험 공유. 실무 병행</td></tr>
+        <tr><td><span class="dot" style="background:#fff;border:2px solid var(--navy)"></span>2+2 협의체</td><td data-l="누가">영업 2 · 설계파트 2</td><td data-l="하는 일">세부 기준을 정하고 전 인원에 공유. 전원이 매번 모이지 않습니다.</td></tr>
+        <tr class="me"><td><span class="dot" style="background:var(--sub)"></span>체계 구축 실무</td><td data-l="누가">심재인 과장 · 김상현 대리</td><td data-l="하는 일">현황판 운영: 심재인 과장<br>양식 정리, 주간 협의 · 보고, 파트별 협조 요청: 김상현 대리</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ⑤ 요청 -->
+<section class="sec" id="request">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num">4</span><h2>요청은 이렇게 — 요청 브리프 5줄</h2><a class="cmt-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
+    <p class="sec-lead rv">요청할 때 다섯 줄을 채웁니다. 아래는 이해를 돕기 위한 예시입니다.</p>
+    <div class="brief">
+      <div class="chat rv">
+        <div class="who"><span>영업 A (PM) → 설계파트</span><span class="ex">예시</span></div>
+        <div class="msg">
+          <div class="line"><span class="n">1</span><span class="l">현장 · 품목</span><span class="v">가 현장 · 테라코타 패널</span></div>
+          <div class="line"><span class="n">2</span><span class="l">요청 유형</span><span class="v chips"><span class="chip sel">도면</span><span class="chip">견적</span><span class="chip">샘플</span><span class="chip">시험</span><span class="chip">기타</span></span></div>
+          <div class="line"><span class="n">3</span><span class="l">의도 · 주의</span><span class="v">기존 사양 대비 립 치수 변경 반영 필수, 변경 전 · 후 물량 증감 비교표 함께 요청 (시공사 협의 자료용)</span></div>
+          <div class="line"><span class="n">4</span><span class="l">자료 위치</span><span class="v">공용 폴더 › 가 현장 › 시공사 협의 자료</span></div>
+          <div class="line"><span class="n">5</span><span class="l">마감</span><span class="v">○월 ○일까지 · 시공사 협의 일정에 맞추기 위해</span></div>
+        </div>
+        <p class="reply-who">설계 1 (정 담당)</p>
+        <p class="reply">확인했습니다. 추가로 확인 요청 사항이 있습니다.</p>
+      </div>
+      <div class="goal">
+        <div class="card fig rv">
+          <svg class="iso" id="isoBrief" viewBox="0 0 400 250" role="img" aria-label="요청 브리프 다섯 줄이 판처럼 쌓여 하나의 요청이 되는 그림"></svg>
+          <p class="figcap"><b>그림 2</b>다섯 줄이 쌓이면 한 건의 요청이 완성됩니다</p>
+        </div>
+        <div class="card key rv"><h3>목표</h3><p>5줄만 채우면 설계파트가 다시 묻지 않아도 되는 수준</p></div>
+        <div class="card rv"><h3>보류 후 재개할 때도</h3><p>보류됐다가 다시 시작하는 건도 이 5줄을 다시 정리해 남깁니다. “그때 무엇이었나”를 사람의 기억이 아니라 기록에서 찾습니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ 경과 -->
+<section class="sec alt" id="progress">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num">5</span><h2>추진 경과</h2><a class="cmt-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
+    <p class="sec-lead rv">의견 수렴부터 업무 허브 시범 착수까지의 흐름입니다.</p>
+    <ol class="tl">
+      <li class="done rv"><span class="pt"></span><div class="box"><span class="d">12/8~9</span><h3>의견 수렴 · 초안</h3><p>영업 · 디자인팀 애로사항을 모아 제안서 초안 작성</p><span class="by">현장영업팀 김상현 대리</span></div></li>
+      <li class="done rv"><span class="pt"></span><div class="box"><span class="d">12/9</span><h3>킥오프 미팅</h3><p>방향 동의. 우려 3가지(영업 PM 선정, 특정 인원 쏠림, 배치 조율 주체)와 품목 전담자 의견이 나옴</p><span class="by">영업부 주관 · 도재선 이사 참석</span></div></li>
+      <li class="done rv"><span class="pt"></span><div class="box"><span class="d">12/10</span><h3>전체회의</h3><p>얼개 동의. 협의는 전 인원이 아니라 파트별 2인 협의체로. 품목 전담자는 실무 병행</p><span class="by">전 인원</span></div></li>
+      <li class="done rv"><span class="pt"></span><div class="box"><span class="d">12/14</span><h3>개정안 공유</h3><p>회의 결과를 반영한 개정안을 심재인 과장과 공유, 도구 적용 방안 협의</p><span class="by">김상현 → 심재인 과장</span></div></li>
+      <li class="cur rv"><span class="pt"></span><div class="box"><span class="d">12/15 <span class="tag now">현재 단계</span></span><h3>업무 허브 시범 착수</h3><p>심재인 과장이 직접 만든 업무 허브 웹앱에 조직도 구성 — 제안이 실제 도구 위에서 돌아갈 기반 마련</p><span class="by">설계영업팀 심재인 과장</span></div></li>
+      <li class="rv"><span class="pt"></span><div class="box"><span class="d">12/16</span><h3>영업회의 보고</h3><p>대표님께 진행 현황 보고</p><span class="by">영업부</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ⑦ 우려와 보완 -->
+<section class="sec" id="concerns">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num">6</span><h2>우려와 보완</h2><a class="cmt-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
+    <p class="sec-lead rv">회의에서 나온 우려와, 지금까지 정리된 보완 방향입니다.</p>
+    <table class="t qa rv">
+      <thead><tr><th>나온 우려</th><th>보완 방향</th></tr></thead>
+      <tbody>
+        <tr><td>영업 PM은 누가, 어떤 기준으로?</td><td data-l="">해당 건의 영업 담당자가 PM. 겹치면 협의체에서 정리</td></tr>
+        <tr><td>현황 기준으로 배치하면 특정인에게 다시 몰린다</td><td data-l="">현황판에서 사람별 건수가 보이게 하고, 쏠림을 협의체가 주간 점검</td></tr>
+        <tr><td>배치 · 우선순위는 누가 조율하나</td><td data-l="">조율 주체는 계속 협의 대상(포지션이 필요하다는 데는 이견 없음)</td></tr>
+        <tr><td>품목 전담자가 실무를 아예 빼기는 어렵다</td><td data-l="">실무 병행으로 정리. 전담 범위는 협의체에서 정함</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ⑧ 허브 -->
+<section class="sec alt" id="hub">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num">7</span><h2>업무 허브에서는 이렇게</h2><a class="cmt-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
+    <p class="sec-lead rv">업무 허브는 설계영업팀 심재인 과장이 만든 사내 웹앱입니다. 제안 항목을 허브 기능에 이렇게 맞춰 보려 합니다.</p>
+    <div class="hub-intro rv">
+      <span class="tag review">검토안</span>
+      <div class="feat"><span>프로젝트 현황판</span><span>요청함</span><span>일정</span><span>알림</span></div>
+    </div>
+    <table class="t rv">
+      <thead><tr><th style="width:20%">제안 항목</th><th style="width:24%">허브 기능</th><th>기대 효과</th></tr></thead>
+      <tbody>
+        <tr><td>현황판</td><td data-l="허브 기능">프로젝트 현황판</td><td data-l="기대 효과">단계 · 품목 · 담당별 진행과 부하가 한눈에</td></tr>
+        <tr><td>PM · 정 · 부</td><td data-l="허브 기능">카드 담당 지정</td><td data-l="기대 효과">건별 책임자 명확, 변경 시 자동 알림</td></tr>
+        <tr><td>요청 브리프</td><td data-l="허브 기능">요청함</td><td data-l="기대 효과">5줄 양식으로 요청 기준 통일, 재작업 감소</td></tr>
+        <tr><td>보류 이력</td><td data-l="허브 기능">카드 이력 · 자료</td><td data-l="기대 효과">재개 시 “그때 무엇이었나”를 바로 확인</td></tr>
+        <tr class="gold"><td>품목 전담자</td><td data-l="허브 기능">품목 구분</td><td data-l="기대 효과">헌터 정보 · 성적서가 품목 기준으로 쌓임</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ⑨ 시범 -->
+<section class="sec" id="pilot">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num">8</span><h2>시범 운영 계획</h2><a class="cmt-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
+    <p class="sec-lead rv">역할 매핑부터 한 단계씩 업무 허브 위에서 시범 운영합니다.</p>
+    <figure class="stair" id="pilotFig" style="margin-top:0">
+      <svg class="iso" id="isoStair" viewBox="0 0 560 330" role="img" aria-label="시범 운영 다섯 단계를 계단처럼 그린 등각 그림. 1단계 역할 매핑이 현재 착수 단계"></svg>
+      <p class="figcap" style="text-align:center"><b>그림 3</b>한 계단씩 — 각 단계는 협의체 점검을 거쳐 다음으로 넘어갑니다<span class="hint"><br>아래 단계 카드나 계단에 마우스를 올리면(휴대폰은 누르면) 서로 함께 표시됩니다.</span></p>
+    </figure>
+    <ol class="steps" id="pilotSteps">
+      <li class="first" data-i="0" tabindex="0" style="--d:0"><span class="tag now">착수</span><span class="sn">1단계</span><h3>역할 매핑</h3><p>허브 조직도에 PM · 정 · 부 · 품목 전담자 표시</p></li>
+      <li data-i="1" tabindex="0" style="--d:1"><span class="sn">2단계</span><h3>프로젝트 등록</h3><p>영업 담당자별 진행 건을 허브 카드로 등록</p></li>
+      <li data-i="2" tabindex="0" style="--d:2"><span class="sn">3단계</span><h3>정 · 부 배치</h3><p>설계파트 배치 후 쏠림 여부를 현황판으로 확인</p></li>
+      <li data-i="3" tabindex="0" style="--d:3"><span class="sn">4단계</span><h3>요청 브리프</h3><p>요청함에 5줄 양식 적용, 반려 · 재요청 점검</p></li>
+      <li data-i="4" tabindex="0" style="--d:4"><span class="sn">5단계</span><h3>이력 · 전담자</h3><p>보류 이력 고정, 품목별 헌터 창구 운영</p></li>
+    </ol>
+    <div class="loop rv">
+      <span class="k">점검 방식</span>
+      <span class="s">단계마다 협의체 주간 점검</span><span class="arrow">→</span>
+      <span class="s">영업회의 · 전체회의에서 결과 보고</span><span class="arrow">→</span>
+      <span class="s">도입 여부 판단</span>
+      <p class="note">한 번에 다 바꾸지 않고 항목별로 돌려 보고 다듬습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑩ 남은 일 -->
+<section class="sec alt" id="todo">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num">9</span><h2>아직 정할 것</h2><a class="cmt-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
+    <p class="sec-lead rv">협의체에서 차례로 정해 공유하겠습니다.</p>
+    <ul class="todo rv">
+      <li><span class="box-ck" aria-hidden="true"></span><span class="what">협의체 4인 지정<small>영업 2 · 설계파트 2</small></span><span class="owner">담당 <i></i></span></li>
+      <li><span class="box-ck" aria-hidden="true"></span><span class="what">정 · 부 배치 조율 · 최종 우선순위 조율 주체</span><span class="owner">담당 <i></i></span></li>
+      <li><span class="box-ck" aria-hidden="true"></span><span class="what">품목 전담자 품목 · 인원 · 실무 범위</span><span class="owner">담당 <i></i></span></li>
+      <li><span class="box-ck" aria-hidden="true"></span><span class="what">협의 주기 · 전 인원 공유 방식</span><span class="owner">담당 <i></i></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ⑪ 직원별 포지션 -->
+<section class="sec" id="positions">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="num">10</span><h2>현재 직원별 포지션 <span class="tag now">구축 진행 중</span></h2><a class="cmt-btn" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
+    <p class="sec-lead rv">업무 허브 조직도(2026.12.15) 기준입니다. 포지션은 시범 1단계(역할 매핑)를 거치며 확정하고, 바뀌는 대로 갱신합니다.</p>
+    <table class="t rv">
+      <thead><tr><th style="width:17%">소속</th><th style="width:25%">인원</th><th>협업 체계상 포지션</th><th style="width:12%">상태</th></tr></thead>
+      <tbody>
+        <tr class="me"><td>체계 구축 실무</td><td data-l="인원">심재인 과장 · 김상현 대리</td><td data-l="협업 체계상 포지션">현황판 운영: 심재인 과장<br>양식 정리, 주간 협의 · 보고, 파트별 협조 요청: 김상현 대리</td><td data-l="상태">진행 중</td></tr>
+        <tr><td>경영진</td><td data-l="인원">도재선 · 박광일 · 백승연</td><td data-l="협업 체계상 포지션">진행 현황 보고 · 도입 여부 판단</td><td data-l="상태">—</td></tr>
+        <tr><td>설계영업팀</td><td data-l="인원">심재인 · 이태형</td><td data-l="협업 체계상 포지션">프로젝트 PM (담당 건 기준)</td><td data-l="상태">진행 중</td></tr>
+        <tr><td>현장영업팀</td><td data-l="인원">김상현 · 이원혁</td><td data-l="협업 체계상 포지션">프로젝트 PM (담당 건 기준)</td><td data-l="상태">진행 중</td></tr>
+        <tr class="gold"><td>디자인팀<br><small style="font-weight:400;color:var(--sub)">(설계파트)</small></td><td data-l="인원">김웅일 · 문성완 · 이은미 · 이주환 · 최문주</td><td data-l="협업 체계상 포지션">건별 정 · 부 담당 — 현황판에서 배치 시작<br>품목 전담자 — 품목 · 인원 지정 예정</td><td data-l="상태">배치 시작</td></tr>
+        <tr><td>제품담당</td><td data-l="인원">김공희 · 김병읍</td><td data-l="협업 체계상 포지션">체계 안에서의 역할 협의 중</td><td data-l="상태">협의 중</td></tr>
+        <tr><td>시공팀</td><td data-l="인원">위형원 · 유연호</td><td data-l="협업 체계상 포지션">체계 안에서의 역할 협의 중</td><td data-l="상태">협의 중</td></tr>
+        <tr><td>관리팀</td><td data-l="인원">정희지</td><td data-l="협업 체계상 포지션">전 인원 공유 대상</td><td data-l="상태">—</td></tr>
+        <tr><td>2+2 협의체</td><td data-l="인원">영업 2 · 설계파트 2</td><td data-l="협업 체계상 포지션">세부 기준을 정해 전 인원에 공유 — 4인 지정 예정</td><td data-l="상태">미정</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ⑫ 맺음말 -->
+<footer class="closing" id="closing">
+  <div class="wrap">
+    <p class="main rv">한 번에 다 바꾸지 않고, <em>시범 → 점검 → 보완</em>을 반복하며 함께 다듬겠습니다.</p>
+    <p class="credit">작성: 현장영업팀 김상현 대리 · 업무 허브: 설계영업팀 심재인 과장 · 최종 갱신 2026.12.15</p>
+  </div>
+</footer>
+
+<script>
+/* ── 등각(아이소메트릭) 도식 그리기 ── */
+var ISO=(function(){
+  var NS='http://www.w3.org/2000/svg', C=Math.cos(Math.PI/6);
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function mix(h,toWhite,a){var c=parseInt(h.slice(1),16),r=c>>16,g=c>>8&255,b=c&255,v=toWhite?255:0;
+    r=Math.round(r+(v-r)*a);g=Math.round(g+(v-g)*a);b=Math.round(b+(v-b)*a);return'#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);}
+  function S(svg,s,ox,oy){this.svg=svg;this.s=s;this.ox=ox;this.oy=oy;}
+  S.prototype.p=function(x,y,z){return[this.ox+(x-y)*C*this.s,this.oy+(x+y)*.5*this.s-(z||0)*this.s];};
+  S.prototype.pts=function(a){var t=this;return a.map(function(q){var p=t.p(q[0],q[1],q[2]);return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');};
+  S.prototype.box=function(g,x,y,z,w,d,h,fill,o){o=o||{};var st=o.stroke||mix(fill,false,.3),sw=o.sw||.8,gg=el('g',o.cls?{'class':o.cls}:{},g);
+    var A={stroke:st,'stroke-width':sw,'stroke-linejoin':'round'};
+    function poly(pts,f,c){var a={points:pts,fill:f};for(var k in A)a[k]=A[k];if(c)a['class']=c;return el('polygon',a,gg);}
+    poly(this.pts([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]]),o.left||fill);
+    poly(this.pts([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]]),o.right||mix(fill,false,.16));
+    poly(this.pts([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]]),o.top||mix(fill,true,.2),'top');
+    return gg;};
+  S.prototype.text=function(g,x,y,z,txt,o){o=o||{};var p=this.p(x,y,z);
+    var t=el('text',{x:(p[0]+(o.dx||0)).toFixed(1),y:(p[1]+(o.dy||0)).toFixed(1),'text-anchor':o.anchor||'middle','font-size':o.size||13,'font-weight':o.weight||600,fill:o.fill||'#1F2A44'},g);
+    if(o.cls)t.setAttribute('class',o.cls);t.textContent=txt;return t;};
+  S.prototype.callout=function(g,from,to,txt,sub,cls,d){var gg=el('g',{'class':'cl lyr '+(cls||''),style:'--d:'+(d||0)},g);
+    el('circle',{cx:from[0],cy:from[1],r:3,fill:'#1F2A44'},gg);
+    el('polyline',{points:from[0]+','+from[1]+' '+(to[0]-8)+','+to[1]+' '+to[0]+','+to[1],fill:'none',stroke:'#1F2A44','stroke-width':1},gg);
+    var t=el('text',{x:to[0]+6,y:to[1]+4,'font-size':17,'font-weight':700,fill:'#1F2A44','class':'halo'},gg);t.textContent=txt;
+    if(sub){var s=el('text',{x:to[0]+6,y:to[1]+23,'font-size':14,'font-weight':500,fill:'#5A647C','class':'halo'},gg);s.textContent=sub;}
+    return gg;};
+  return {el:el,mix:mix,S:S};
+})();
+
+var TOWERS=[
+  {n:'가',pm:'영업 A',j:'설계 1',b:'설계 2'},
+  {n:'나',pm:'영업 B',j:'설계 2',b:'설계 3'},
+  {n:'다',pm:'영업 C',j:'설계 3',b:'설계 1'},
+  {n:'라',pm:'영업 D',j:'설계 1',b:'설계 3'}
+];
+
+function buildStructure(svg,opt){
+  opt=opt||{};
+  var sc=new ISO.S(svg,34,330,122), el=ISO.el, root=el('g',{},svg);
+  /* 바닥판 */
+  sc.box(root,0,0,-.35,13,9.4,.35,'#E9EEF4',{stroke:'#CDD6E2',top:'#FFFFFF',left:'#E6ECF3',right:'#D6DFEA'});
+  /* 바닥 격자 */
+  var grid=el('g',{stroke:'#E3E9F1','stroke-width':.8},root);
+  for(var i=1;i<13;i++){var a=sc.p(i,0,0),b=sc.p(i,9.4,0);el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},grid);}
+  for(var j=1;j<9.4;j++){var c=sc.p(0,j,0),d=sc.p(13,j,0);el('line',{x1:c[0],y1:c[1],x2:d[0],y2:d[1]},grid);}
+
+  /* ── 지금 ── */
+  var now=el('g',{'class':'lyr s-now'},root);
+  var sales=[.8,2.9,5,7.1], des=[1.2,3.9,6.6], i2;
+  sales.forEach(function(y,k){sc.box(now,1,y,0,1.3,1.3,1.1,'#1F2A44');});
+  des.forEach(function(y,k){sc.box(now,10.2,y,0,1.5,1.5,1.1,k===0?'#E8735A':'#4A7BA7');});
+  /* 설계 1 위에 쌓인 요청 */
+  for(i2=0;i2<5;i2++) sc.box(now,10.45,1.45,1.25+i2*.26,1,1,.16,'#FFFFFF',{stroke:'#E8735A'});
+  var arcs=el('g',{fill:'none',stroke:'#4A7BA7','stroke-width':1.5,'stroke-opacity':.7},now);
+  [[0,0],[0,1],[1,0],[1,2],[2,0],[2,1],[3,0],[3,2]].forEach(function(r){
+    var a=sc.p(1.65,sales[r[0]]+.65,1.15), b=sc.p(10.95,des[r[1]]+.75,r[1]===0?2.6:1.15);
+    var mx=(a[0]+b[0])/2, my=Math.min(a[1],b[1])-70-r[0]*8;
+    el('path',{d:'M'+a[0].toFixed(1)+','+a[1].toFixed(1)+' Q'+mx.toFixed(1)+','+my.toFixed(1)+' '+b[0].toFixed(1)+','+b[1].toFixed(1)},arcs);
+    el('circle',{cx:b[0],cy:b[1],r:2.6,fill:'#4A7BA7',stroke:'none'},arcs);
+  });
+  ['영업 A','영업 B','영업 C','영업 D'].forEach(function(t,k){sc.text(now,.6,sales[k]+.65,0,t,{dx:-6,dy:5,anchor:'end',size:16,cls:'halo'});});
+  ['설계 1','설계 2','설계 3'].forEach(function(t,k){sc.text(now,11.7,des[k]+.75,0,t,{dx:14,dy:12,anchor:'start',size:16,cls:'halo'});});
+  var pile=sc.p(10.95,1.95,2.7);
+  var tg=el('g',{},now); el('rect',{x:pile[0]-46,y:pile[1]-42,width:92,height:26,rx:13,fill:'#E8735A'},tg);
+  var tt=el('text',{x:pile[0],y:pile[1]-24,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#fff'},tg);tt.textContent='요청 쏠림';
+
+  /* ── 바꿀 구조 ── */
+  var plat=el('g',{'class':'lyr s-plat',style:'--d:2'},root); sc.box(plat,.6,1.3,0,12,3.2,.45,'#D3DBE5',{stroke:'#B9C4D2'});
+  var gold=el('g',{'class':'lyr s-gold'},root); sc.box(gold,.6,1.3,0,12,3.2,.45,'#D9B65C',{stroke:'#B8963E'});
+  var note=document.getElementById('towerNote');
+  TOWERS.forEach(function(T,k){
+    /* 기둥은 왼쪽부터 차례로 내려앉음 */
+    var x=1.2+k*3, y=1.9, tw=el('g',{'class':'tw',tabindex:opt.interactive?0:-1},root);
+    var pm=el('g',{'class':'lyr s-pm',style:'--d:'+(3+k)},tw); sc.box(pm,x,y,.45,2,2,.75,'#1F2A44');
+    var jb=el('g',{'class':'lyr s-jb',style:'--d:'+k},tw); sc.box(jb,x,y,1.26,2,2,.75,'#4A7BA7'); sc.box(jb,x,y,2.07,2,2,.75,'#BFD3E6',{stroke:'#7FA2C4'});
+    sc.text(tw,x+1,y+2.7,.45,'프로젝트 '+T.n,{dy:5,size:14,cls:'tname halo lyr s-plat'}).setAttribute('style','--d:'+(3+k));
+    if(opt.interactive&&note){
+      var on=function(){[].forEach.call(svg.querySelectorAll('.tw'),function(e){e.classList.remove('hl');});tw.classList.add('hl');
+        if(svg.classList.contains('g1')) note.innerHTML='<b>프로젝트 '+T.n+'</b> · PM '+T.pm+(svg.classList.contains('g2')?' · 정 '+T.j+' · 부 '+T.b:'');};
+      var off=function(){tw.classList.remove('hl');};
+      tw.addEventListener('mouseenter',on);tw.addEventListener('focus',on);tw.addEventListener('mouseleave',off);tw.addEventListener('blur',off);
+    }
+  });
+  /* 협의체 */
+  var cn=el('g',{'class':'lyr s-cn'},root);
+  var a1=sc.p(6.5,6,.2), a2=sc.p(6.5,4.5,.45);
+  el('line',{x1:a1[0],y1:a1[1],x2:a2[0],y2:a2[1],stroke:'#1F2A44','stroke-width':1.2,'stroke-dasharray':'3 3'},cn);
+  sc.box(cn,4.6,6,0,3.8,2.6,.2,'#FFFFFF',{stroke:'#1F2A44',sw:1});
+  [[5,6.4,'#1F2A44'],[5,7.6,'#1F2A44'],[7.4,6.4,'#4A7BA7'],[7.4,7.6,'#4A7BA7']].forEach(function(c){sc.box(cn,c[0],c[1],.2,.6,.6,.6,c[2]);});
+
+  if(opt.labels!==false){
+    var cl=el('g',{},root);
+    sc.callout(cl,sc.p(12.2,2.9,.82),[640,356],'PM','영업 담당자','cl-pm',7);
+    sc.callout(cl,sc.p(12.2,2.9,1.63),[640,300],'정','설계파트 · 주 담당','cl-jb',4);
+    sc.callout(cl,sc.p(12.2,2.9,2.44),[640,244],'부','설계파트 · 이력 공유','cl-jb',5);
+    sc.callout(cl,sc.p(12.6,3.6,.22),[640,414],'품목 전담자','테라코타 · 메탈 등','cl-gold',3);
+    sc.callout(cl,sc.p(8.4,7.3,.2),[500,474],'2+2 협의체','영업 2 · 설계파트 2','cl-cn',3);
+  }
+}
+
+function buildBrief(svg){
+  var sc=new ISO.S(svg,30,128,112), el=ISO.el, g=el('g',{},svg);
+  var labels=['현장 · 품목','요청 유형','의도 · 주의','자료 위치','마감'];
+  for(var n=5;n>=1;n--){
+    var z=(5-n)*.6, top=n===1;
+    sc.box(g,0,0,z,4.4,3.2,.32,top?'#4A7BA7':'#FFFFFF',{stroke:top?'#2F5A82':'#7FA2C4'});
+    sc.text(g,2.2,1.6,z+.32,String(n),{dy:5,size:13,weight:800,fill:top?'#FFFFFF':'#4A7BA7'});
+    var a=sc.p(4.4,1.6,z+.16);
+    el('line',{x1:a[0]+2,y1:a[1],x2:252,y2:a[1],stroke:'#9AA6B8','stroke-width':1,'stroke-dasharray':'2 3'},g);
+    var t=el('text',{x:258,y:a[1]+5,'font-size':14.5,'font-weight':600,fill:'#1F2A44'},g);t.textContent=n+'  '+labels[n-1];
+  }
+}
+
+function buildStair(svg){
+  var sc=new ISO.S(svg,30,120,250), el=ISO.el, g=el('g',{},svg);
+  var names=['역할 매핑','프로젝트 등록','정 · 부 배치','요청 브리프','이력 · 전담자'];
+  sc.box(g,-.6,-11.6,-.25,4,14.6,.25,'#E9EEF4',{stroke:'#CDD6E2',top:'#FFFFFF'});
+  for(var i=4;i>=0;i--){
+    var y=-i*2.35, h=.5+.55*i, first=i===0;
+    /* 바깥 g: 연동 강조(들어올림), 안쪽 g: 처음 쌓이는 움직임 */
+    var o=el('g',{'class':'stp','data-i':i},g), gi=el('g',{'class':'stp-in',style:'--d:'+i},o);
+    sc.box(gi,0,y,0,2.8,2.1,h,first?'#E8735A':'#D2E0EC',{stroke:first?'#C4573F':'#8FAECB'});
+    sc.text(gi,1.4,y+1.05,h,String(i+1),{dy:6,size:16,weight:800,fill:first?'#FFFFFF':'#4A7BA7'});
+    sc.text(gi,1.4,y+1.05,h,names[i],{dy:-26,size:13.5,weight:700,cls:'halo'});
+    if(first) sc.text(gi,1.4,y+1.05,h,'지금 착수',{dy:-44,size:12,weight:700,fill:'#E8735A',cls:'halo'});
+  }
+}
+
+(function(){
+  var main=document.getElementById('isoMain');
+  buildStructure(main,{interactive:true});
+  buildStructure(document.getElementById('isoCover'),{labels:false});
+  document.getElementById('isoCover').setAttribute('class','iso g1 g2 g3 g4');
+  buildStructure(document.getElementById('isoPrintNow'),{});
+  buildStructure(document.getElementById('isoPrintNext'),{});
+  buildBrief(document.getElementById('isoBrief'));
+  buildStair(document.getElementById('isoStair'));
+
+  /* ── 구조 구간: 스크롤 위치로 단계와 흐림 정도를 정함 (내려도, 올려도 같은 규칙) ── */
+  var note=document.getElementById('towerNote'), hintHTML=note.innerHTML;
+  var steps=[].slice.call(document.querySelectorAll('.st')), cards=steps.map(function(s){return s.querySelector('.card');});
+  var dots=[].slice.call(document.querySelectorAll('#isoDots button'));
+  var stage=document.querySelector('.stage'), narrow=window.matchMedia('(max-width:980px)');
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var cur=-1, tick=false, printing=false;
+
+  function setStep(k){
+    if(k===cur) return; cur=k;
+    var c='iso'; for(var i=1;i<=k;i++) c+=' g'+i; main.setAttribute('class',c);
+    steps.forEach(function(s,i){s.classList.toggle('on',i===k);});
+    dots.forEach(function(b,i){b.classList.toggle('on',i===k);b.classList.toggle('past',i<k);b.setAttribute('aria-current',i===k?'step':'false');});
+    note.innerHTML=hintHTML;
+  }
+  /* 글 카드의 '읽는 기준선': 넓은 화면은 화면 가운데, 좁은 화면은 위에 붙은 그림 아래 남은 공간의 가운데 */
+  function focusLine(){
+    var vh=window.innerHeight;
+    if(narrow.matches){var b=(parseFloat(getComputedStyle(stage).top)||0)+stage.offsetHeight; return b+(vh-b)*0.45;}
+    return vh*0.5;
+  }
+  function smooth(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
+  function update(){
+    tick=false; if(printing) return;
+    var line=focusLine(), vh=window.innerHeight, k=0;
+    steps.forEach(function(s,i){
+      var r=s.getBoundingClientRect(), c=r.top+r.height/2;
+      if(r.top<=line) k=i;
+      /* 기준선에서 멀어질수록 서서히 흐려짐 — 카드 높이의 약 0.85배 거리에서 가장 흐림 */
+      var d=(c-line)/(r.height*0.85), t=smooth(Math.abs(d));
+      cards[i].style.opacity=(1-t*0.7).toFixed(3);
+      cards[i].style.transform=reduce?'':'translateY('+(Math.max(-1,Math.min(1,d))*10).toFixed(1)+'px) scale('+(1-t*0.02).toFixed(4)+')';
+    });
+    setStep(k);
+  }
+  function req(){ if(!tick){ tick=true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',req);
+  /* 숫자 버튼: 해당 단계 글이 기준선에 오도록 이동 */
+  dots.forEach(function(b){b.addEventListener('click',function(){
+    var s=steps[+b.dataset.go], r=s.getBoundingClientRect();
+    window.scrollTo({top:window.scrollY+r.top+r.height/2-focusLine(),behavior:reduce?'auto':'smooth'});
+  });});
+  update();
+
+  window.addEventListener('beforeprint',function(){printing=true;cur=-1;setStep(4);cards.forEach(function(c){c.style.opacity='';c.style.transform='';});});
+  window.addEventListener('afterprint',function(){printing=false;cur=-1;update();});
+})();
+
+/* ── 장별 댓글 ──
+   보내기: 구글 설문(응답은 연결된 시트에 쌓임). 보이기: 그 시트를 '웹에 게시'한 CSV.
+   CSV_URL이 비어 있으면 남기기만 되고, 내가 남긴 의견만 내 화면에 잠시 보입니다. */
+(function(){
+  var FORM_POST='https://docs.google.com/forms/d/e/1FAIpQLSfMQlcfM8TPBm1g4gxECWJ7I0YiIqAOrE5qJCT5NiTcTfFjTA/formResponse';
+  var FORM_VIEW='https://docs.google.com/forms/d/e/1FAIpQLSfMQlcfM8TPBm1g4gxECWJ7I0YiIqAOrE5qJCT5NiTcTfFjTA/viewform';
+  var E_CH='entry.481574069', E_TX='entry.1887402102', E_NM='entry.898837888';
+  var CSV_URL='';
+  var SHOW=5, KEY='talk-pending-v1';
+  var ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+
+  function loadPend(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(e){return [];}}
+  function savePend(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+  function norm(t){return String(t||'').replace(/\s+/g,' ').trim();}
+
+  var boxes={};
+  [].forEach.call(document.querySelectorAll('section.sec'),function(sec){
+    var head=sec.querySelector('.sec-head'); if(!head) return;
+    var h=head.querySelector('h2').cloneNode(true);
+    [].forEach.call(h.querySelectorAll('.tag'),function(t){t.remove();});
+    var num=head.querySelector('.num').textContent.trim(), label=num+'. '+h.textContent.trim();
+    var box=document.createElement('div'); box.className='talk'; box.id='talk-'+num;
+    box.innerHTML='<h4>'+ICON+'이 부분, 이렇게 바꾸면 좋겠어요 <small></small></h4>'+
+      '<form novalidate><textarea maxlength="1000" placeholder="예) 이 표에 ○○ 기준이 있으면 이해가 쉬울 것 같습니다" aria-label="의견"></textarea>'+
+      '<input type="text" maxlength="30" placeholder="이름 (선택)" aria-label="이름 (선택)" autocomplete="name">'+
+      '<button type="submit">남기기</button></form><p class="tmsg" role="status"></p><ul></ul><button type="button" class="more" hidden></button>';
+    box.querySelector('h4 small').textContent=label;
+    sec.querySelector('.wrap').appendChild(box);
+    var btn=head.querySelector('.cmt-btn');
+    if(btn){btn.href='#'+box.id;btn.addEventListener('click',function(e){e.preventDefault();box.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){box.querySelector('textarea').focus({preventScroll:true});},500);});}
+    boxes[label]={box:box,btn:btn,items:[],open:false};
+    var form=box.querySelector('form'), ta=form.querySelector('textarea'), nm=form.querySelector('input'), sb=form.querySelector('button'), msg=box.querySelector('.tmsg');
+    ta.addEventListener('input',function(){ta.style.height='';ta.style.height=Math.min(ta.scrollHeight+2,220)+'px';});
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var text=norm(ta.value)?ta.value.trim():'', name=nm.value.trim();
+      msg.className='tmsg';
+      if(!text){msg.textContent='의견을 한 줄 이상 적어 주세요.';msg.className='tmsg err';ta.focus();return;}
+      sb.disabled=true; msg.textContent='보내는 중…';
+      var body=new URLSearchParams(); body.append(E_CH,label); body.append(E_TX,text); if(name) body.append(E_NM,name);
+      fetch(FORM_POST,{method:'POST',mode:'no-cors',body:body}).then(function(){
+        var p=loadPend(); p.push({ch:label,tx:text,nm:name,t:Date.now()}); savePend(p);
+        ta.value=''; ta.style.height='';
+        msg.textContent='남겼습니다. 다른 분들 화면에는 몇 분 안에 보입니다.';
+        render();
+      },function(){
+        msg.className='tmsg err';
+        msg.innerHTML='';
+        msg.appendChild(document.createTextNode('이 화면에서는 보낼 수 없습니다. '));
+        var a=document.createElement('a'); a.href=FORM_VIEW+'?usp=pp_url&'+E_CH+'='+encodeURIComponent(label); a.target='_blank'; a.rel='noopener'; a.textContent='설문으로 남기기';
+        msg.appendChild(a);
+      }).then(function(){setTimeout(function(){sb.disabled=false;},1500);});
+    });
+    box.querySelector('.more').addEventListener('click',function(){boxes[label].open=!boxes[label].open;render();});
+  });
+
+  /* CSV 읽기 (따옴표 · 줄바꿈 포함) */
+  function parseCSV(t){
+    var rows=[],row=[],f='',q=false,i,c;
+    for(i=0;i<t.length;i++){c=t[i];
+      if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+      else if(c==='"') q=true; else if(c===','){row.push(f);f='';}
+      else if(c==='\n'||c==='\r'){ if(c==='\r'&&t[i+1]==='\n') i++; row.push(f);rows.push(row);row=[];f=''; }
+      else f+=c; }
+    if(f!==''||row.length){row.push(f);rows.push(row);}
+    return rows;
+  }
+  var remote=[];
+  function render(){
+    var pend=loadPend(), now=Date.now();
+    /* 시트에 올라온 내 의견, 또는 30분 지난 것은 대기 목록에서 뺌 */
+    pend=pend.filter(function(p){
+      if(now-p.t>30*60*1000) return false;
+      return !remote.some(function(r){return r.ch===p.ch&&norm(r.tx)===norm(p.tx);});
+    }); savePend(pend);
+    Object.keys(boxes).forEach(function(k){
+      var B=boxes[k], ul=B.box.querySelector('ul'), more=B.box.querySelector('.more');
+      var list=pend.filter(function(p){return p.ch===k;}).map(function(p){return {tx:p.tx,nm:p.nm,when:'방금',pending:true};})
+        .concat(remote.filter(function(r){return r.ch===k;}).reverse());
+      ul.textContent='';
+      list.forEach(function(it,i){
+        if(!B.open&&i>=SHOW) return;
+        var li=document.createElement('li'); if(it.pending) li.className='pending';
+        li.appendChild(document.createTextNode(it.tx));
+        var m=document.createElement('span'); m.className='meta';
+        m.textContent=(it.nm||'익명')+(it.when?' · '+it.when:'')+(it.pending?' · 반영 중':'');
+        li.appendChild(m); ul.appendChild(li);
+      });
+      more.hidden=list.length<=SHOW;
+      more.textContent=B.open?'접기':'의견 '+(list.length-SHOW)+'개 더 보기';
+      if(B.btn){var c=B.btn.querySelector('.cnt'); c.hidden=!list.length; c.textContent=list.length;}
+    });
+  }
+  function shortWhen(s){ /* 예: 2026. 12. 16 오전 9:12:03 → 12. 16 오전 9:12 */
+    s=String(s||'').trim(); var m=s.match(/^\d{4}\.\s*(\d{1,2})\.\s*(\d{1,2})\.?\s*(.*?)(:\d{2})?$/);
+    return m?(m[1]+'. '+m[2]+' '+m[3]).trim():s;
+  }
+  function pull(){
+    if(!CSV_URL){render();return;}
+    fetch(CSV_URL+(CSV_URL.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
+      var rows=parseCSV(t); if(rows.length<2){render();return;}
+      var hd=rows[0].map(norm), find=function(re){for(var i=0;i<hd.length;i++) if(re.test(hd[i])) return i; return -1;};
+      var iT=find(/타임스탬프|timestamp/i), iC=find(/장/), iX=find(/의견 내용|내용/), iN=find(/^이름|성명/);
+      if(iC<0||iX<0){render();return;}
+      remote=rows.slice(1).filter(function(r){return norm(r[iX]);}).map(function(r){
+        return {ch:norm(r[iC]),tx:String(r[iX]).trim(),nm:iN>=0?norm(r[iN]):'',when:iT>=0?shortWhen(r[iT]):''};
+      });
+      render();
+    },function(){render();});
+  }
+  pull(); setInterval(pull,60000);
+})();
+
+/* ── 시범 구간: 계단과 단계 카드 연동 ── */
+(function(){
+  var fig=document.getElementById('pilotFig'), list=document.getElementById('pilotSteps');
+  var stps=[].slice.call(fig.querySelectorAll('.stp')), lis=[].slice.call(list.querySelectorAll('li'));
+  var pinned=-1;
+  function show(k){
+    fig.classList.toggle('focus',k>=0); list.classList.toggle('focus',k>=0);
+    stps.forEach(function(s){s.classList.toggle('hl',+s.getAttribute('data-i')===k);});
+    lis.forEach(function(l){l.classList.toggle('hl',+l.dataset.i===k);});
+  }
+  function bind(node,k){
+    node.addEventListener('mouseenter',function(){show(k);});
+    node.addEventListener('mouseleave',function(){show(pinned);});
+    node.addEventListener('click',function(){pinned=(pinned===k?-1:k);show(pinned);});
+  }
+  stps.forEach(function(s){bind(s,+s.getAttribute('data-i'));});
+  lis.forEach(function(l){var k=+l.dataset.i;bind(l,k);
+    l.addEventListener('focus',function(){show(k);});l.addEventListener('blur',function(){show(pinned);});
+    l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pinned=(pinned===k?-1:k);show(pinned);}});
+  });
+  /* 화면에 들어올 때마다 계단이 1단계부터 차례로 쌓이고, 카드도 같은 순서로 나타남 — 위로 올렸다 다시 와도 재생 */
+  if(!('IntersectionObserver' in window)) return;
+  fig.classList.add('anim'); list.classList.add('anim');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){fig.classList.add('built');list.classList.add('built');}
+    else{
+      /* 구간 전체가 화면 밖으로 나가면 다음에 다시 쌓이도록 초기화 */
+      fig.classList.remove('built');list.classList.remove('built');pinned=-1;show(-1);
+    }
+  });},{threshold:0,rootMargin:'0px 0px -22% 0px'});
+  io.observe(document.getElementById('pilot'));
+  window.addEventListener('beforeprint',function(){fig.classList.add('built');list.classList.add('built');show(-1);});
+})();
+
+/* ── 떠오르는 효과 · 목차 표시 ── */
+(function(){
+  var d=document.documentElement;
+  if(!('IntersectionObserver' in window)) return;
+  d.classList.add('js');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  window.addEventListener('beforeprint',function(){ document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); }); });
+
+  var links={}; document.querySelectorAll('.nav a.lk').forEach(function(a){ links[a.getAttribute('href').slice(1)]=a; });
+  var map={concerns:'progress'}, secs=[].slice.call(document.querySelectorAll('section.sec')), cur=null, tick=false;
+  function update(){
+    tick=false;
+    var y=window.innerHeight*0.4, id=null;
+    secs.forEach(function(s){ if(s.getBoundingClientRect().top<=y) id=s.id; });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) id=secs[secs.length-1].id;
+    id=id&&(map[id]||id);
+    if(id===cur) return; cur=id;
+    Object.keys(links).forEach(function(k){ links[k].classList.toggle('on',k===id); });
+    var a=links[id];
+    if(a){ var ul=a.parentNode.parentNode; if(ul.scrollWidth>ul.clientWidth) ul.scrollTo({left:a.offsetLeft-ul.clientWidth/2+a.clientWidth/2,behavior:'smooth'}); }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(update); } },{passive:true});
+  update();
+})();
+</script>
+</body>
+</html>
