@@ -75,6 +75,7 @@ section.alt{background:var(--bg2)}
 .review{margin-top:28px;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px dashed var(--steel);border-radius:var(--radius);padding:16px 20px}
 .review b{flex:none;background:var(--steel);color:#fff;font-size:13px;padding:3px 10px;border-radius:6px;margin-top:2px}
 .review p{color:var(--navy);font-size:15px}
+.review strong{color:var(--coral);font-weight:700}
 .review .pill{display:inline-block;font-size:13px;font-weight:600;color:var(--steel);border:1px solid rgba(74,123,167,.35);border-radius:999px;padding:0 9px;background:#fff}
 
 /* 장별 댓글 */
@@ -87,9 +88,9 @@ section.alt .talk{background:#fff}
 .talk h4 small{font-weight:500;color:var(--mute);font-size:13px}
 .talk form{display:grid;grid-template-columns:1fr 150px auto;gap:8px;align-items:start}
 .talk textarea,.talk input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
-.talk textarea{resize:vertical;min-height:46px;height:46px;line-height:1.5}
+.talk textarea{resize:vertical;min-height:72px;height:72px;line-height:1.5}
 .talk textarea:focus,.talk input:focus{outline:2px solid var(--steel);outline-offset:0;background:#fff}
-.talk button{font:700 15px/1 inherit;height:46px;padding:0 20px;border:0;border-radius:10px;background:var(--navy);color:#fff;cursor:pointer;white-space:nowrap}
+.talk button{font:700 15px/1 inherit;height:72px;padding:0 20px;border:0;border-radius:10px;background:var(--navy);color:#fff;cursor:pointer;white-space:nowrap}
 .talk button:disabled{opacity:.5;cursor:default}
 .talk button:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 .talk .tmsg{margin:8px 0 0;font-size:13.5px;color:var(--sub);min-height:0}
@@ -318,7 +319,8 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
   .review{flex-direction:column;gap:8px;padding:14px 16px}
   .talk{padding:16px}
   .talk form{grid-template-columns:1fr auto}
-  .talk textarea{grid-column:1/-1;min-height:72px;height:72px}
+  .talk textarea{grid-column:1/-1;min-height:96px;height:96px}
+  .talk form button{height:46px}
   .talk h4 small{display:none}
   .grid4{grid-template-columns:1fr}
   .band{flex-direction:column;gap:8px;font-size:16px;padding:18px 20px}
@@ -450,7 +452,8 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
     </div>
     <aside class="review" id="reviewNote">
       <b>검토 요청</b>
-      <p>각 장 아래 <span class="pill">이 부분, 이렇게 바꾸면 좋겠어요</span> 칸에 한 줄로 남겨 주세요. 로그인은 필요 없고, 이름은 꼭 적어 주세요. 남긴 의견은 몇 분 안에 그 장 아래에 함께 보입니다. 모인 의견은 장별로 정리해 다음 협의에 반영하겠습니다.</p>
+      <p>이 자료는 <strong>협업 체계 개선안</strong>을 설명합니다. 페이지의 디자인이나 문구가 아니라, 개선안의 내용(구조 · 역할 · 요청 방식 · 시범 운영 등)에 대한 의견을 구합니다.<br>
+      각 장 아래 의견 칸에 <strong>실명으로</strong> 남겨 주세요. “좋다 / 어렵다”보다 <strong>어떤 상황에서, 무엇을, 어떻게</strong> 바꾸면 좋을지 구체적으로 적어 주시면 검토에 반영하기 쉽습니다. 각 칸에 적힌 예시를 참고해 주세요.</p>
     </aside>
   </div>
 </header>
@@ -898,6 +901,19 @@ function buildStair(svg){
   var E_CH='entry.481574069', E_TX='entry.1887402102', E_NM='entry.898837888';
   var CSV_URL='https://docs.google.com/spreadsheets/d/1cGhPhsR_w5g9_HPyvCr9ggxB8ms1ftQ22_p929D_f3U/gviz/tq?tqx=out:csv';
   var SHOW=5, KEY='talk-pending-v1';
+  /* 장별 예시: 협업 체계 내용에 대한 구체적인 의견의 모양 */
+  var EX={
+    '1':'예) 문제 목록에 \'현장 변경 사항 전달 누락\'도 넣었으면 합니다. 시공팀으로 넘어가는 단계에서 자주 생깁니다.',
+    '2':'예) 정 담당이 휴가일 때 부 담당이 어디까지 대신 결정할 수 있는지 기준이 있어야 할 것 같습니다.',
+    '3':'예) 품목 전담자가 헌터 창구를 맡으면, 지금 PM이 직접 문의 중인 건은 언제 · 어떻게 넘길지 정해 주셨으면 합니다.',
+    '4':'예) 5줄에 \'이전 요청과 달라진 점\' 줄을 추가하면 재작업이 줄 것 같습니다.',
+    '5':'예) 영업회의 보고 뒤 디자인팀에도 같은 내용을 따로 설명하는 자리가 있으면 좋겠습니다.',
+    '6':'예) 쏠림 점검을 주간 건수뿐 아니라 마감이 임박한 건 기준으로도 봤으면 합니다.',
+    '7':'예) 요청함에서 마감일이 지나면 PM과 정 담당에게 함께 알림이 가도록 했으면 합니다.',
+    '8':'예) 2단계 프로젝트 등록은 진행 중인 건부터 하고, 보류 건은 4단계 이후로 미루는 편이 현실적입니다.',
+    '9':'예) 협의 주기는 격주 1회, 30분 정도가 적당하다고 봅니다.',
+    '10':'예) 제품담당은 품목 전담자와 함께 성적서 관리를 맡는 방안을 제안합니다.'
+  };
   var ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 
   function loadPend(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(e){return [];}}
@@ -911,11 +927,12 @@ function buildStair(svg){
     [].forEach.call(h.querySelectorAll('.tag'),function(t){t.remove();});
     var num=head.querySelector('.num').textContent.trim(), label=num+'. '+h.textContent.trim();
     var box=document.createElement('div'); box.className='talk'; box.id='talk-'+num;
-    box.innerHTML='<h4>'+ICON+'이 부분, 이렇게 바꾸면 좋겠어요 <small></small></h4>'+
-      '<form novalidate><textarea maxlength="1000" placeholder="예) 이 표에 ○○ 기준을 추가했으면 좋겠습니다" aria-label="의견"></textarea>'+
-      '<input type="text" maxlength="30" placeholder="이름 (필수)" aria-label="이름 (필수)" required autocomplete="name">'+
+    box.innerHTML='<h4>'+ICON+'이 내용에 대한 의견 <small></small></h4>'+
+      '<form novalidate><textarea maxlength="1000" aria-label="의견"></textarea>'+
+      '<input type="text" maxlength="30" placeholder="이름 (실명)" aria-label="이름 (실명)" required autocomplete="name">'+
       '<button type="submit">남기기</button></form><p class="tmsg" role="status"></p><ul></ul><button type="button" class="more" hidden></button>';
     box.querySelector('h4 small').textContent=label;
+    box.querySelector('textarea').placeholder=EX[num]||'예) 어떤 상황에서, 무엇을, 어떻게 바꾸면 좋을지 적어 주세요.';
     sec.querySelector('.wrap').appendChild(box);
     var btn=head.querySelector('.cmt-btn');
     if(btn){btn.href='#'+box.id;btn.addEventListener('click',function(e){e.preventDefault();box.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){box.querySelector('textarea').focus({preventScroll:true});},500);});}
@@ -927,7 +944,7 @@ function buildStair(svg){
       var text=norm(ta.value)?ta.value.trim():'', name=nm.value.trim();
       msg.className='tmsg';
       if(!text){msg.textContent='의견을 한 줄 이상 적어 주세요.';msg.className='tmsg err';ta.focus();return;}
-      if(!name){msg.textContent='이름을 적어 주세요.';msg.className='tmsg err';nm.focus();return;}
+      if(!name){msg.textContent='실명을 적어 주세요. 익명 의견은 받지 않습니다.';msg.className='tmsg err';nm.focus();return;}
       sb.disabled=true; msg.textContent='보내는 중…';
       var body=new URLSearchParams(); body.append(E_CH,label); body.append(E_TX,text); if(name) body.append(E_NM,name);
       fetch(FORM_POST,{method:'POST',mode:'no-cors',body:body}).then(function(){
@@ -975,7 +992,7 @@ function buildStair(svg){
         var li=document.createElement('li'); if(it.pending) li.className='pending';
         li.appendChild(document.createTextNode(it.tx));
         var m=document.createElement('span'); m.className='meta';
-        m.textContent=(it.nm||'익명')+(it.when?' · '+it.when:'')+(it.pending?' · 반영 중':'');
+        m.textContent=(it.nm||'이름 없음')+(it.when?' · '+it.when:'')+(it.pending?' · 반영 중':'');
         li.appendChild(m); ul.appendChild(li);
       });
       more.hidden=list.length<=SHOW;
