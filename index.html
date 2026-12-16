@@ -108,6 +108,24 @@ section.alt .talk{background:#fff}
 .prob .pn{font-size:12.5px;font-weight:700;color:var(--steel);letter-spacing:.02em}
 .prob h3{font-size:19px;margin:6px 0 10px;letter-spacing:-.01em}
 .prob p{color:var(--sub);font-size:15px}
+.grid5{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.grid5>*{grid-column:span 2}.grid5>:nth-child(4),.grid5>:nth-child(5){grid-column:span 3}
+.prob{display:flex;flex-direction:column;scroll-margin-top:90px;transition:box-shadow .3s,outline-color .3s;outline:2px solid transparent;outline-offset:2px}
+.prob:target{outline-color:var(--coral)}
+.prob .src{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--steel-soft);color:var(--steel);vertical-align:1px}
+.prob .src.f{background:var(--coral-soft);color:#B5533D}
+.prob .src.c{background:var(--gold-soft);color:#8A6A1E}
+.prob .sol{margin:auto 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--sub);line-height:1.7}
+.prob .sol b{color:var(--navy);font-weight:700;margin-right:4px}
+.prob .sol a{color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(31,42,68,.25);white-space:nowrap}
+.prob .sol a:hover{color:var(--coral);border-color:var(--coral)}
+.prob .sol .tbd{display:block;margin-top:2px;font-size:12.5px;color:var(--mute)}
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:10px;font-size:12.5px;color:var(--sub)}
+.fx>span{margin-right:2px}
+.fx a{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--coral-soft);color:#B5533D;font-weight:700;font-size:12px;text-decoration:none;transition:background .2s,color .2s}
+.fx a:hover{background:var(--coral);color:#fff}
+.fx .tbd{color:var(--mute)}
+table.t .fx{margin-top:6px}
 .band{margin-top:26px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 26px;font-size:17.5px;display:flex;gap:16px;align-items:flex-start}
 .band .k{flex:none;background:var(--coral);color:#fff;font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:6px;margin-top:2px}
 .band strong{color:#FFD8CC}
@@ -171,6 +189,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;background:var(--ca
 table.t th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:13px 18px;font-size:14px;letter-spacing:.01em}
 table.t td{padding:15px 18px;border-top:1px solid var(--line);vertical-align:top}
 table.t tr:first-child td{border-top:0}
+table.t tr[id]{scroll-margin-top:90px}table.t tr:target td{background:#FDF1EC;transition:background .4s}
 table.t td:first-child{font-weight:700;white-space:nowrap}
 table.t tr.gold td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 table.t tr.me td:first-child{box-shadow:inset 4px 0 0 var(--steel)}
@@ -284,6 +303,7 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
   .hero-grid{grid-template-columns:1fr}
   .cover{max-width:560px;margin:8px auto 0}
   .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid5{grid-template-columns:repeat(2,1fr)}.grid5>*,.grid5>:nth-child(4){grid-column:span 1}.grid5>:nth-child(5){grid-column:span 2}
   .brief{grid-template-columns:1fr}
   .tl{grid-template-columns:repeat(3,1fr);row-gap:18px}
   .tl::before{display:none}
@@ -323,6 +343,7 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
   .talk form button{height:46px}
   .talk h4 small{display:none}
   .grid4{grid-template-columns:1fr}
+  .grid5{grid-template-columns:1fr}.grid5>*,.grid5>:nth-child(5){grid-column:span 1}
   .band{flex-direction:column;gap:8px;font-size:16px;padding:18px 20px}
   .stage{margin:0 -18px;padding-left:12px;padding-right:12px}
   .stage .meta>span:first-child{display:none}
@@ -376,6 +397,8 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
   .sec-lead{margin-left:38pt;margin-bottom:12pt;font-size:10.5pt}
   .card,.stat,table.t,.chat,.steps li,.todo,.loop,.tl .box{box-shadow:none;border:1px solid #D7DFEA}
   .grid4{grid-template-columns:repeat(2,1fr);gap:8pt}
+  .grid5{grid-template-columns:repeat(2,1fr);gap:8pt}.grid5>*,.grid5>:nth-child(4){grid-column:span 1}.grid5>:nth-child(5){grid-column:span 2}
+  .prob .sol a,.prob .sol{border:0}.prob .sol{font-size:8.5pt;padding-top:4pt}.fx{font-size:8pt;margin-top:4pt}.fx a{height:auto;min-width:0;padding:0 4pt;background:none;border:1px solid var(--coral)}
   .scrolly{display:block}
   .print-figs{display:grid;grid-template-columns:1fr 1fr;gap:10pt;margin-bottom:10pt}
   .print-figs figure{margin:0;border:1px solid #D7DFEA;border-radius:10px;padding:6pt}
@@ -462,19 +485,20 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
 <section class="sec alt" id="why">
   <div class="wrap">
     <div class="sec-head rv"><span class="num">1</span><h2>왜 시작했나</h2><a class="cmt-btn" href="#talk-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
-    <p class="sec-lead rv">현장에서 반복되던 문제 네 가지입니다.</p>
-    <div class="grid4">
-      <article class="card prob rv"><span class="pn">문제 1</span><h3>인원 이탈</h3><p>사람이 바뀔 때마다 프로젝트 이력과 품목 경험이 함께 빠져나갑니다.</p></article>
-      <article class="card prob rv"><span class="pn">문제 2</span><h3>불분명한 업무 포지션</h3><p>누가 어느 건의 무엇을 맡는지 기준이 없어, 요청이 특정인에게 쏠립니다.</p></article>
-      <article class="card prob rv"><span class="pn">문제 3</span><h3>빠듯한 일정</h3><p>신규 돌발 건과 보류 건 재개가 겹치면, 우선순위 판단이 개인 몫이 됩니다.</p></article>
-      <article class="card prob rv"><span class="pn">문제 4</span><h3>흩어진 정보</h3><p>헌터(제조사) 문의 · 성적서 · 보류 당시 자료가 사람별 메일과 폴더에 나뉘어 있습니다.</p></article>
+    <p class="sec-lead rv">현장에서 반복되던 문제 다섯 가지입니다. 문제마다 2 · 3장의 어느 부분으로 풀리는지 함께 적었습니다.</p>
+    <div class="grid5">
+      <article class="card prob rv" id="p1"><span class="pn">문제 1<span class="src">공통</span></span><h3>사람에게 묶인 업무</h3><p>누가 맡는지 기준 없이 아는 사람에게 요청이 몰리고, 그 사람이 바뀌면 프로젝트 이력과 품목 경험도 함께 빠져나갑니다.</p><p class="sol"><b>→ 이렇게 풉니다</b><a href="#st-2">2장 정 · 부</a> · <a href="#st-3">품목 전담자</a></p></article>
+      <article class="card prob rv" id="p2"><span class="pn">문제 2<span class="src f">공통 · 현장영업</span></span><h3>우선순위를 조정할 창구가 없음</h3><p>신규 돌발 건과 보류 건 재개가 겹치거나 현장 일정이 바뀌어도, 설계 작업 순서를 다시 정할 곳이 없어 개인이 판단합니다.</p><p class="sol"><b>→ 이렇게 풉니다</b><a href="#st-1">2장 PM</a> · <a href="#r-pm">3장 프로젝트 PM</a><span class="tbd">조율 주체는 협의 중(6장)</span></p></article>
+      <article class="card prob rv" id="p3"><span class="pn">문제 3<span class="src f">공통 · 현장영업</span></span><h3>흩어진 정보</h3><p>헌터(제조사) 문의 · 성적서 · 보류 당시 자료, 현장 요청까지 사람별 메신저 · 메일 · 폴더에 나뉘어, 언제 무엇을 요청했는지 찾기 어렵습니다.</p><p class="sol"><b>→ 이렇게 풉니다</b><a href="#st-3">2장 품목 전담자</a> · <a href="#r-core">3장 체계 구축 실무(현황판)</a></p></article>
+      <article class="card prob rv" id="p4"><span class="pn">문제 4<span class="src f">현장영업</span></span><h3>현장 변경 전달 지연 · 누락</h3><p>시공사 · 발주처에서 나온 변경이 설계파트에 늦게 닿거나 빠져, 같은 내용을 여러 번 확인합니다.</p><p class="sol"><b>→ 이렇게 풉니다</b><a href="#st-1">2장 PM</a> → <a href="#st-2">정 · 부</a> · <a href="#r-pm">3장 PM</a> · <a href="#r-jb">정 · 부 담당</a></p></article>
+      <article class="card prob rv" id="p5"><span class="pn">문제 5<span class="src c">시공</span></span><h3>시공과 설계 사이 끊긴 고리</h3><p>시공 중 생긴 이슈를 영업과 설계 중 누구에게 물을지 정해져 있지 않고, 시공에서 나온 문제와 해결이 다음 설계 · 품목 기준으로 쌓이지 않습니다.</p><p class="sol"><b>→ 이렇게 풉니다</b><a href="#st-1">2장 PM 창구</a> · <a href="#st-3">품목 전담자</a><span class="tbd">시공팀 참여 방식은 함께 정할 예정(9장)</span></p></article>
     </div>
     <div class="band rv"><span class="k">진단</span><p><strong>원인은 사람이 아니라 구조</strong> — 정보와 판단이 개인에게 묶여 있어, 한 사람이 비거나 바빠지면 전체가 멈춥니다.</p></div>
     <div class="talk" id="talk-1" data-ch="1. 왜 시작했나">
       <h4><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>이 내용에 대한 의견 <small>1. 왜 시작했나</small></h4>
       <form action="https://docs.google.com/forms/d/e/1FAIpQLSfMQlcfM8TPBm1g4gxECWJ7I0YiIqAOrE5qJCT5NiTcTfFjTA/formResponse" method="post" target="_blank">
         <input type="hidden" name="entry.481574069" value="1. 왜 시작했나">
-        <textarea name="entry.1887402102" maxlength="1000" required aria-label="의견" placeholder="예) 문제 목록에 &#x27;현장 변경 사항 전달 누락&#x27;도 넣었으면 합니다. 시공팀으로 넘어가는 단계에서 자주 생깁니다."></textarea>
+        <textarea name="entry.1887402102" maxlength="1000" required aria-label="의견" placeholder="예) 문제 2의 우선순위 조정은 PM 혼자보다 정 담당과 함께 정하는 편이 현실적입니다. 현장 일정이 바뀌는 건이 많습니다."></textarea>
         <input type="text" name="entry.898837888" maxlength="30" required placeholder="이름 (실명)" aria-label="이름 (실명)" autocomplete="name">
         <button type="submit">남기기</button>
       </form>
@@ -487,7 +511,7 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
 <section class="sec" id="structure">
   <div class="wrap">
     <div class="sec-head rv"><span class="num">2</span><h2>지금 구조와 바꿀 구조</h2><a class="cmt-btn" href="#talk-2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
-    <p class="sec-lead rv">건마다 프로젝트 책임자(PM) 1명과 설계파트 정 · 부 2명을 두고, 품목 경험은 품목 전담자가 모읍니다.<span class="hint"> 스크롤하면 한 층씩 쌓이고, 다시 올리면 되돌아갑니다. 그림 위 숫자를 눌러 원하는 단계로 갈 수도 있습니다.</span></p>
+    <p class="sec-lead rv">1장의 문제를 층별로 풉니다. 건마다 프로젝트 책임자(PM) 1명과 설계파트 정 · 부 2명을 두고, 품목 경험은 품목 전담자가 모읍니다. 각 층 아래 번호는 그 층이 푸는 문제입니다.<span class="hint"> 스크롤하면 한 층씩 쌓이고, 다시 올리면 되돌아갑니다. 그림 위 숫자를 눌러 원하는 단계로 갈 수도 있습니다.</span></p>
 
     <div class="print-figs">
       <figure><svg class="iso" id="isoPrintNow" viewBox="0 0 780 520"></svg><figcaption>그림 1-가. 지금 — 요청이 사람에게 얽혀 있음</figcaption></figure>
@@ -511,31 +535,36 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
         </div>
       </div>
       <div class="steps-text">
-        <div class="st" data-step="0"><div class="card">
+        <div class="st" data-step="0" id="st-0"><div class="card">
           <span class="stn">지금</span>
           <h3>요청이 사람에게 얽혀 있습니다</h3>
           <p>정해진 창구 없이 아는 사람, 지난번 하던 사람에게 요청이 갑니다. 누가 무엇을 맡았는지는 각자의 기억에 남고, 요청은 한 사람에게 쌓입니다.</p>
           <p class="bubble">“이 품목은 지난번 하던 분이 해 주세요”</p>
+          <p class="fx"><span>이 구조에서 생기는 문제</span><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a></p>
         </div></div>
-        <div class="st" data-step="1"><div class="card">
+        <div class="st" data-step="1" id="st-1"><div class="card">
           <span class="stn">1층 · PM</span>
           <h3><span class="key" style="background:var(--navy)"></span>건마다 PM 1명</h3>
-          <p>해당 건의 영업 담당자가 프로젝트 책임자(PM)가 됩니다. 고객 접점이자 의사결정 창구이며, 요청과 우선순위는 여기서 출발합니다.</p>
+          <p>해당 건의 영업 담당자가 프로젝트 책임자(PM)가 됩니다. 고객 접점이자 의사결정 창구이며, 요청과 우선순위는 여기서 출발합니다. 현장 변경과 시공 중 문의도 PM이 받아 그 건의 정 담당에게 바로 잇습니다.</p>
+          <p class="fx"><span>풀리는 문제</span><a href="#p2" aria-label="문제 2">2</a><a href="#p4" aria-label="문제 4">4</a><a href="#p5" aria-label="문제 5">5</a></p>
         </div></div>
-        <div class="st" data-step="2"><div class="card">
+        <div class="st" data-step="2" id="st-2"><div class="card">
           <span class="stn">2 · 3층 · 정 · 부</span>
           <h3><span class="key" style="background:var(--steel)"></span>설계파트 정 · 부 2명</h3>
-          <p>정이 주로 맡고, 부가 이력을 함께 압니다. 한 명이 비어도 그 건은 멈추지 않고 이어집니다.</p>
+          <p>정이 주로 맡고, 부가 이력을 함께 압니다. 한 명이 비어도 그 건은 멈추지 않고 이어지고, 변경 사항도 두 사람이 함께 받습니다.</p>
+          <p class="fx"><span>풀리는 문제</span><a href="#p1" aria-label="문제 1">1</a><a href="#p4" aria-label="문제 4">4</a></p>
         </div></div>
-        <div class="st" data-step="3"><div class="card">
+        <div class="st" data-step="3" id="st-3"><div class="card">
           <span class="stn">바닥 · 품목 전담자</span>
           <h3><span class="key" style="background:var(--gold)"></span>품목 경험이 바닥을 받칩니다</h3>
-          <p>테라코타 · 메탈 등 품목별 전담자가 헌터 소통 창구를 맡고, 성적서와 경험을 품목 기준으로 쌓습니다. 모든 프로젝트가 같은 바닥 위에 섭니다.</p>
+          <p>테라코타 · 메탈 등 품목별 전담자가 헌터 소통 창구를 맡고, 성적서와 경험을 품목 기준으로 쌓습니다. 시공에서 나온 문제와 해결도 이 바닥에 더해집니다. 모든 프로젝트가 같은 바닥 위에 섭니다.</p>
+          <p class="fx"><span>풀리는 문제</span><a href="#p1" aria-label="문제 1">1</a><a href="#p3" aria-label="문제 3">3</a><a href="#p5" aria-label="문제 5">5</a></p>
         </div></div>
-        <div class="st" data-step="4"><div class="card">
+        <div class="st" data-step="4" id="st-4"><div class="card">
           <span class="stn">앞마당 · 협의체</span>
           <h3><span class="key" style="background:#fff;border:2px solid var(--navy)"></span>2+2 협의체가 기준을 정합니다</h3>
           <p>영업 2 · 설계파트 2가 세부 기준을 정하고 쏠림을 주간 점검합니다. 전원이 매번 모이지 않습니다.</p>
+          <p class="fx"><span>풀리는 문제</span><a href="#p1" aria-label="문제 1">1</a><a href="#p2" aria-label="문제 2">2</a><span class="tbd">시공팀 참여는 협의 중</span></p>
         </div></div>
       </div>
     </div>
@@ -556,15 +585,15 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
 <section class="sec alt" id="roles">
   <div class="wrap">
     <div class="sec-head rv"><span class="num">3</span><h2>역할 정리</h2><a class="cmt-btn" href="#talk-3"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
-    <p class="sec-lead rv">누가 무엇을 맡는지 먼저 정해 두면, 요청이 한 사람에게 쏠리지 않습니다.</p>
+    <p class="sec-lead rv">누가 무엇을 맡는지 먼저 정해 두면, 요청이 한 사람에게 쏠리지 않습니다. 역할마다 1장의 어느 문제를 맡는지 번호로 이어 두었습니다.</p>
     <table class="t rv">
       <thead><tr><th style="width:18%">역할</th><th style="width:24%">누가</th><th>하는 일</th></tr></thead>
       <tbody>
-        <tr><td><span class="dot" style="background:var(--navy)"></span>프로젝트 PM</td><td data-l="누가">영업 담당자</td><td data-l="하는 일">고객 접점 · 의사결정 창구, 요청과 우선순위의 출발점</td></tr>
-        <tr><td><span class="dot" style="background:var(--steel)"></span>정 · 부 담당</td><td data-l="누가">설계파트, 건별 2명</td><td data-l="하는 일">정이 주로 맡고 부가 이력을 함께 압니다. 한 명이 비어도 이어집니다.</td></tr>
-        <tr class="gold"><td><span class="dot" style="background:var(--gold)"></span>품목 전담자</td><td data-l="누가">설계파트, 품목별 1명<br>(예: 테라코타, 메탈)</td><td data-l="하는 일">정 · 부와 별도. 품목별 헌터 소통 창구(신규 금형 · 형상 · 시스템 · 원가 확인 취합 · 전달), 성적서 등 품목 자료 유지관리, 전원에게 가이드 · 경험 공유. 실무 병행</td></tr>
-        <tr><td><span class="dot" style="background:#fff;border:2px solid var(--navy)"></span>2+2 협의체</td><td data-l="누가">영업 2 · 설계파트 2</td><td data-l="하는 일">세부 기준을 정하고 전 인원에 공유. 전원이 매번 모이지 않습니다.</td></tr>
-        <tr class="me"><td><span class="dot" style="background:var(--sub)"></span>체계 구축 실무</td><td data-l="누가">심재인 과장 · 김상현 대리</td><td data-l="하는 일">현황판 운영: 심재인 과장<br>양식 정리, 주간 협의 · 보고, 파트별 협조 요청: 김상현 대리</td></tr>
+        <tr id="r-pm"><td><span class="dot" style="background:var(--navy)"></span>프로젝트 PM</td><td data-l="누가">영업 담당자</td><td data-l="하는 일">고객 접점 · 의사결정 창구, 요청과 우선순위의 출발점. 현장 변경 · 시공 중 문의를 받아 정 담당에게 전달<p class="fx"><span>풀리는 문제</span><a href="#p2" aria-label="문제 2">2</a><a href="#p4" aria-label="문제 4">4</a><a href="#p5" aria-label="문제 5">5</a><span class="tbd">시공팀과의 연결 방식은 협의 중</span></p></td></tr>
+        <tr id="r-jb"><td><span class="dot" style="background:var(--steel)"></span>정 · 부 담당</td><td data-l="누가">설계파트, 건별 2명</td><td data-l="하는 일">정이 주로 맡고 부가 이력을 함께 압니다. 한 명이 비어도 이어집니다.<p class="fx"><span>풀리는 문제</span><a href="#p1" aria-label="문제 1">1</a><a href="#p4" aria-label="문제 4">4</a></p></td></tr>
+        <tr class="gold"><td><span class="dot" style="background:var(--gold)"></span>품목 전담자</td><td data-l="누가">설계파트, 품목별 1명<br>(예: 테라코타, 메탈)</td><td data-l="하는 일">정 · 부와 별도. 품목별 헌터 소통 창구(신규 금형 · 형상 · 시스템 · 원가 확인 취합 · 전달), 성적서 등 품목 자료 유지관리, 시공에서 나온 문제 · 해결 축적, 전원에게 가이드 · 경험 공유. 실무 병행<p class="fx"><span>풀리는 문제</span><a href="#p1" aria-label="문제 1">1</a><a href="#p3" aria-label="문제 3">3</a><a href="#p5" aria-label="문제 5">5</a></p></td></tr>
+        <tr><td><span class="dot" style="background:#fff;border:2px solid var(--navy)"></span>2+2 협의체</td><td data-l="누가">영업 2 · 설계파트 2</td><td data-l="하는 일">세부 기준을 정하고 전 인원에 공유. 전원이 매번 모이지 않습니다.<p class="fx"><span>풀리는 문제</span><a href="#p1" aria-label="문제 1">1</a><a href="#p2" aria-label="문제 2">2</a></p></td></tr>
+        <tr class="me" id="r-core"><td><span class="dot" style="background:var(--sub)"></span>체계 구축 실무</td><td data-l="누가">심재인 과장 · 김상현 대리</td><td data-l="하는 일">현황판 운영: 심재인 과장<br>양식 정리, 주간 협의 · 보고, 파트별 협조 요청: 김상현 대리<p class="fx"><span>풀리는 문제</span><a href="#p3" aria-label="문제 3">3</a></p></td></tr>
       </tbody>
     </table>
     <div class="talk" id="talk-3" data-ch="3. 역할 정리">
@@ -1007,7 +1036,7 @@ function buildStair(svg){
   var SHOW=5, KEY='talk-pending-v1';
   /* 장별 예시: 협업 체계 내용에 대한 구체적인 의견의 모양 */
   var EX={
-    '1':'예) 문제 목록에 \'현장 변경 사항 전달 누락\'도 넣었으면 합니다. 시공팀으로 넘어가는 단계에서 자주 생깁니다.',
+    '1':'예) 문제 2의 우선순위 조정은 PM 혼자보다 정 담당과 함께 정하는 편이 현실적입니다. 현장 일정이 바뀌는 건이 많습니다.',
     '2':'예) 정 담당이 휴가일 때 부 담당이 어디까지 대신 결정할 수 있는지 기준이 있어야 할 것 같습니다.',
     '3':'예) 품목 전담자가 헌터 창구를 맡으면, 지금 PM이 직접 문의 중인 건은 언제 · 어떻게 넘길지 정해 주셨으면 합니다.',
     '4':'예) 5줄에 \'이전 요청과 달라진 점\' 줄을 추가하면 재작업이 줄 것 같습니다.',
@@ -1178,6 +1207,16 @@ function buildStair(svg){
   }
   window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(update); } },{passive:true});
   update();
+})();
+</script>
+<script>
+/* ── 문제 ↔ 구조 · 역할 연결 ── */
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#st-"]'); if(!a) return;
+    var n=a.getAttribute('href').slice(4), b=document.querySelector('#isoDots button[data-go="'+n+'"]');
+    if(b&&getComputedStyle(document.querySelector('#structure .scrolly')).display!=='none'){e.preventDefault();b.click();}
+  });
 })();
 </script>
 </body>
