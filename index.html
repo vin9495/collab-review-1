@@ -833,6 +833,8 @@ function buildStair(svg){
   }
 }
 
+</script>
+<script>
 (function(){
   var main=document.getElementById('isoMain');
   buildStructure(main,{interactive:true});
@@ -892,6 +894,8 @@ function buildStair(svg){
   window.addEventListener('afterprint',function(){printing=false;cur=-1;update();});
 })();
 
+</script>
+<script>
 /* ── 장별 댓글 ──
    보내기: 구글 설문(응답은 연결된 시트에 쌓임). 보이기: 그 시트를 '웹에 게시'한 CSV.
    CSV_URL이 비어 있으면 남기기만 되고, 내가 남긴 의견만 내 화면에 잠시 보입니다. */
@@ -1020,6 +1024,8 @@ function buildStair(svg){
   pull(); setInterval(pull,60000);
 })();
 
+</script>
+<script>
 /* ── 시범 구간: 계단과 단계 카드 연동 ── */
 (function(){
   var fig=document.getElementById('pilotFig'), list=document.getElementById('pilotSteps');
@@ -1054,6 +1060,8 @@ function buildStair(svg){
   window.addEventListener('beforeprint',function(){fig.classList.add('built');list.classList.add('built');show(-1);});
 })();
 
+</script>
+<script>
 /* ── 떠오르는 효과 · 목차 표시 ── */
 (function(){
   var d=document.documentElement;
