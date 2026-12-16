@@ -234,7 +234,7 @@ table.t tr.me td:first-child{box-shadow:inset 4px 0 0 var(--steel)}
 .goal .fig svg{width:100%;height:auto;display:block}
 
 /* 타임라인 */
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
 .tl::before{content:"";position:absolute;left:4%;right:4%;top:15px;height:2px;background:var(--steel);opacity:.4}
 .tl li{position:relative;padding-top:42px}
 .tl .pt{position:absolute;top:6px;left:14px;width:20px;height:20px;border-radius:50%;background:var(--bg2);border:3px solid var(--steel)}
@@ -319,7 +319,7 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
   .grid4{grid-template-columns:repeat(2,1fr)}
   .grid5{grid-template-columns:repeat(2,1fr)}.grid5>*,.grid5>:nth-child(4){grid-column:span 1}.grid5>:nth-child(5){grid-column:span 2}
   .brief{grid-template-columns:1fr}
-  .tl{grid-template-columns:repeat(3,1fr);row-gap:18px}
+  .tl{grid-template-columns:repeat(2,1fr);row-gap:18px}
   .tl::before{display:none}
   .steps{grid-template-columns:repeat(3,1fr)}
   .scrolly{grid-template-columns:1fr;gap:0}
@@ -426,7 +426,7 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
   .st .card,.st.on .card{opacity:1!important;transform:none!important;padding:10pt 12pt;border-left:3px solid var(--line);box-shadow:none}
   .st h3{font-size:11.5pt;margin:2pt 0 4pt}.st p{font-size:9.5pt}
   .brief{grid-template-columns:1.3fr 1fr;gap:12pt}
-  .tl{grid-template-columns:repeat(3,1fr);gap:8pt}
+  .tl{grid-template-columns:repeat(4,1fr);gap:8pt}
   .tl::before{display:none}
   .stair{max-width:420pt;margin-bottom:10pt}
   .steps{grid-template-columns:repeat(5,1fr);gap:6pt}
@@ -485,7 +485,7 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
       </figure>
     </div>
     <div class="stats">
-      <div class="stat rv"><span class="k">기간</span><b>1주</b><span>의견 수렴(12/8)부터 업무 허브 시범 착수(12/15)까지</span></div>
+      <div class="stat rv"><span class="k">기간</span><b>10일</b><span>의견 수렴(12/8)부터 전체회의(12/17)까지</span></div>
       <div class="stat rv"><span class="k">합의</span><b>2회</b><span>킥오프 미팅 · 전체회의에서 방향 동의</span></div>
       <div class="stat rv"><span class="k">협의 구조</span><b>2+2</b><span>영업 2 · 설계파트 2 협의체</span></div>
     </div>
@@ -674,20 +674,22 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
 <section class="sec alt" id="progress">
   <div class="wrap">
     <div class="sec-head rv"><span class="num">5</span><h2>추진 경과</h2><a class="cmt-btn" href="#talk-5"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">의견 남기기</span><span class="cnt" hidden></span></a></div>
-    <p class="sec-lead rv">의견 수렴부터 업무 허브 시범 착수까지의 흐름입니다.</p>
+    <p class="sec-lead rv">의견 수렴부터 12/17 전체회의까지의 흐름입니다.</p>
     <ol class="tl">
       <li class="done rv"><span class="pt"></span><div class="box"><span class="d">12/8~9</span><h3>의견 수렴 · 초안</h3><p>영업 · 디자인팀 애로사항을 모아 제안서 초안 작성</p><span class="by">현장영업팀 김상현</span></div></li>
       <li class="done rv"><span class="pt"></span><div class="box"><span class="d">12/9</span><h3>킥오프 미팅</h3><p>방향 동의. 우려 3가지(영업 PM 선정, 특정 인원 쏠림, 배치 조율 주체)와 품목 전담자 의견이 나옴</p><span class="by">영업부 주관 · 도재선 참석</span></div></li>
       <li class="done rv"><span class="pt"></span><div class="box"><span class="d">12/10</span><h3>전체회의</h3><p>얼개 동의. 협의는 전 인원이 아니라 파트별 2인 협의체로. 품목 전담자는 실무 병행</p><span class="by">전 인원</span></div></li>
       <li class="done rv"><span class="pt"></span><div class="box"><span class="d">12/14</span><h3>개정안 공유</h3><p>회의 결과를 반영한 개정안을 심재인과 공유, 도구 적용 방안 협의</p><span class="by">김상현 → 심재인</span></div></li>
-      <li class="cur rv"><span class="pt"></span><div class="box"><span class="d">12/15 <span class="tag now">현재 단계</span></span><h3>업무 허브 시범 착수</h3><p>심재인이 직접 만든 업무 허브 웹앱에 조직도 구성 — 제안이 실제 도구 위에서 돌아갈 기반 마련</p><span class="by">설계영업팀 심재인</span></div></li>
-      <li class="rv"><span class="pt"></span><div class="box"><span class="d">12/16</span><h3>영업회의 보고</h3><p>대표님께 진행 현황 보고</p><span class="by">영업부</span></div></li>
+      <li class="done rv"><span class="pt"></span><div class="box"><span class="d">12/15</span><h3>업무 허브 시범 착수</h3><p>심재인이 직접 만든 업무 허브 웹앱에 조직도 구성 — 제안이 실제 도구 위에서 돌아갈 기반 마련</p><span class="by">설계영업팀 심재인</span></div></li>
+      <li class="done rv"><span class="pt"></span><div class="box"><span class="d">12/16</span><h3>검토 자료 정리 · 의견 칸 개설</h3><p>개선안을 문제 → 구조 → 역할 흐름으로 한 페이지에 정리하고, 장별로 실명 의견을 받는 칸을 마련</p><span class="by">체계 구축 실무</span></div></li>
+      <li class="cur rv"><span class="pt"></span><div class="box"><span class="d">12/17 <span class="tag now">현재 단계</span></span><h3>전체회의</h3><p>진행 현황 공유, 남은 기준(협의체 4인 · 배치 조율 주체 · 품목 전담 범위) 협의</p><span class="by">전 인원</span></div></li>
+      <li class="rv"><span class="pt"></span><div class="box"><span class="d">매주 목</span><h3>의견 정리 · 반영</h3><p>의견 칸에 모인 내용을 장별로 정리해 협의체 협의와 시범 운영에 반영</p><span class="by">체계 구축 실무</span></div></li>
     </ol>
     <div class="talk" id="talk-5" data-ch="5. 추진 경과">
       <h4><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>이 내용에 대한 의견 <small>5. 추진 경과</small></h4>
       <form action="https://docs.google.com/forms/d/e/1FAIpQLSfMQlcfM8TPBm1g4gxECWJ7I0YiIqAOrE5qJCT5NiTcTfFjTA/formResponse" method="post" target="_blank">
         <input type="hidden" name="entry.481574069" value="5. 추진 경과">
-        <textarea name="entry.1887402102" maxlength="1000" required aria-label="의견" placeholder="예) 영업회의 보고 뒤 디자인팀에도 같은 내용을 따로 설명하는 자리가 있으면 좋겠습니다."></textarea>
+        <textarea name="entry.1887402102" maxlength="1000" required aria-label="의견" placeholder="예) 전체회의 뒤 디자인팀에도 같은 내용을 따로 설명하는 자리가 있으면 좋겠습니다."></textarea>
         <input type="text" name="entry.898837888" maxlength="30" required placeholder="이름 (실명)" aria-label="이름 (실명)" autocomplete="name">
         <button type="submit">남기기</button>
       </form>
@@ -801,6 +803,7 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
       <li><span class="box-ck" aria-hidden="true"></span><span class="what">정 · 부 배치 조율 · 최종 우선순위 조율 주체</span><span class="owner">담당 <i></i></span></li>
       <li><span class="box-ck" aria-hidden="true"></span><span class="what">품목 전담자 품목 · 인원 · 실무 범위</span><span class="owner">담당 <i></i></span></li>
       <li><span class="box-ck" aria-hidden="true"></span><span class="what">협의 주기 · 전 인원 공유 방식</span><span class="owner">담당 <i></i></span></li>
+      <li><span class="box-ck" aria-hidden="true"></span><span class="what">시공팀 · 제품담당의 체계 안 역할 (시공 문의 연결, 경험 축적 방식)</span><span class="owner">담당 <i></i></span></li>
     </ul>
     <div class="talk" id="talk-9" data-ch="9. 아직 정할 것">
       <h4><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>이 내용에 대한 의견 <small>9. 아직 정할 것</small></h4>
@@ -851,7 +854,7 @@ table.t.qa td:last-child::before{content:"보완";display:inline-block;font-size
 <footer class="closing" id="closing">
   <div class="wrap">
     <p class="main rv">한 번에 다 바꾸지 않고, <em>시범 → 점검 → 보완</em>을 반복하며 함께 다듬겠습니다.</p>
-    <p class="credit">작성: 현장영업팀 김상현 · 업무 허브: 설계영업팀 심재인 · 최종 갱신 2026.12.15</p>
+    <p class="credit">작성: 현장영업팀 김상현 · 업무 허브: 설계영업팀 심재인 · 최종 갱신 2026.12.17</p>
   </div>
 </footer>
 
@@ -1061,7 +1064,7 @@ function buildStair(svg){
     '2':'예) 정 담당이 휴가일 때 부 담당이 어디까지 대신 결정할 수 있는지 기준이 있어야 할 것 같습니다.',
     '3':'예) 품목 전담자가 헌터 창구를 맡으면, 지금 PM이 직접 문의 중인 건은 언제 · 어떻게 넘길지 정해 주셨으면 합니다.',
     '4':'예) 5줄에 \'이전 요청과 달라진 점\' 줄을 추가하면 재작업이 줄 것 같습니다.',
-    '5':'예) 영업회의 보고 뒤 디자인팀에도 같은 내용을 따로 설명하는 자리가 있으면 좋겠습니다.',
+    '5':'예) 전체회의 뒤 디자인팀에도 같은 내용을 따로 설명하는 자리가 있으면 좋겠습니다.',
     '6':'예) 쏠림 점검을 주간 건수뿐 아니라 마감이 임박한 건 기준으로도 봤으면 합니다.',
     '7':'예) 요청함에서 마감일이 지나면 PM과 정 담당에게 함께 알림이 가도록 했으면 합니다.',
     '8':'예) 2단계 프로젝트 등록은 진행 중인 건부터 하고, 보류 건은 4단계 이후로 미루는 편이 현실적입니다.',
